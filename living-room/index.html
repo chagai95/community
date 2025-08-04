@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Room</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav {
+            display: none;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .nav.active {
+            display: block;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 2rem 0;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .section-content {
+            padding: 0 1.5rem;
+        }
+
+        /* Interactive Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+        }
+
+        .card:nth-child(4) {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+        }
+
+        .card:nth-child(5) {
+            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+        }
+
+        .card:nth-child(6) {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card.active .card-content {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            height: 20px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Quote Section */
+        .quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-element.sparkle {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-element.house {
+            font-size: 2rem;
+            animation: floatSlow 10s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 300px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(20px) translateY(-10px) rotate(90deg); }
+            50% { transform: translateX(0px) translateY(-20px) rotate(180deg); }
+            75% { transform: translateX(-20px) translateY(-10px) rotate(270deg); }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav {
+                display: block !important;
+                width: auto;
+                margin-top: 0;
+            }
+            
+            .nav ul {
+                flex-direction: row;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .demo-button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+        }
+
+        .demo-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f8ff;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .video-button {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .video-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element sparkle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="floating-element sparkle" style="top: 20%; right: 15%; animation-delay: 2s;"></div>
+    <div class="floating-element sparkle" style="bottom: 30%; left: 20%; animation-delay: 4s;"></div>
+    <div class="floating-element house" style="top: 15%; right: 20%; animation-delay: 1s;">🏠</div>
+    <div class="floating-element house" style="bottom: 20%; left: 15%; animation-delay: 3s;">🛋️</div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">✨ The Cleaning Project</div>
+                <button class="nav-toggle" onclick="toggleNav()">☰</button>
+                <nav class="nav" id="nav">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#guide">Guide</a></li>
+                        <li><a href="#video">Video</a></li>
+                        <li><a href="#project">The Project</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🛋️ Living Room</h1>
+            <a href="#guide" class="cta-button">Start Guide</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-content">
+                <h2>🏠 About The Project</h2>
+                
+                <div class="quote">
+                    The living room is the heart of our community space. Maintaining high standards here is essential for creating a welcoming environment for both residents and paying guests.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="video">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem;">📹 Video Tutorial</h2>
+            <p style="color: white; margin-bottom: 2rem;">Watch the original video with subtitles in multiple languages</p>
+            <a href="#" class="video-button">🎬 Watch on YouTube</a>
+            <a href="#" class="video-button">🎭 Watch with Subtitles</a>
+        </div>
+    </section>
+
+    <!-- Interactive Guide Section -->
+    <section class="section" id="guide">
+        <div class="container">
+            <div class="section-content">
+                <h2>🎯 Interactive Cleaning Guide</h2>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-text" id="progressText">0% Complete</div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card" onclick="toggleCard(this, 0)">
+                        <h3>📋 Step 1: Collect and Organize</h3>
+                        <div class="card-content">
+                            <p><strong>Foundation step:</strong> Remove all personal items that don't belong in the living room.</p>
+                            <ul>
+                                <li>Identify personal items (clothes, books, devices, personal belongings)</li>
+                                <li>Take photos of items with unknown owners</li>
+                                <li>Post in the group chat to identify owners</li>
+                                <li>Return items to their respective bedrooms</li>
+                                <li>Organize community items in their designated places</li>
+                            </ul>
+                            <p><em>Golden rule: "Don't know whose it is? Photo to the group and ask."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 1)">
+                        <h3>🛋️ Step 2: Sofas and Cushions</h3>
+                        <div class="card-content">
+                            <p><strong>Furniture maintenance:</strong> The sofas are the focal point of the living room.</p>
+                            <ul>
+                                <li>Remove all cushions and shake them vigorously outside</li>
+                                <li>Vacuum underneath and between sofa cushions thoroughly</li>
+                                <li>Clean sofa surfaces with appropriate cleaning products</li>
+                                <li>Rearrange cushions evenly and attractively</li>
+                                <li>Fold and store blankets neatly in designated areas</li>
+                            </ul>
+                            <p><strong>Pro tip:</strong> Rotate cushions regularly to prevent uneven wear.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 2)">
+                        <h3>📺 Step 3: Entertainment Center</h3>
+                        <div class="card-content">
+                            <p><strong>TV area organization:</strong> Keep the entertainment center immaculate.</p>
+                            <ul>
+                                <li>Clean TV screen with microfiber cloth in circular motions</li>
+                                <li>Organize cables neatly using cable management solutions</li>
+                                <li>Dust all electronic devices and gaming consoles</li>
+                                <li>Arrange remote controls in their designated holder</li>
+                                <li>Test that all devices are working properly</li>
+                            </ul>
+                            <p>Guests notice these details and appreciate the organization!</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 3)">
+                        <h3>🪟 Step 4: Surfaces and Decoration</h3>
+                        <div class="card-content">
+                            <p><strong>Attention to detail:</strong> Clean surfaces create a professional impression.</p>
+                            <ul>
+                                <li>Clean all tables with appropriate surface cleaner</li>
+                                <li>Dust shelves, decorations, and picture frames</li>
+                                <li>Clean mirrors and glass surfaces until streak-free</li>
+                                <li>Organize books and magazines in an orderly fashion</li>
+                                <li>Ensure plants are watered and healthy-looking</li>
+                            </ul>
+                            <p><strong>Standard:</strong> Every surface should shine and be completely dust-free.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 4)">
+                        <h3>🧹 Step 5: Floors and Vacuuming</h3>
+                        <div class="card-content">
+                            <p><strong>Deep floor cleaning:</strong> The floor is the foundation of an immaculate room.</p>
+                            <ul>
+                                <li>Vacuum the entire carpet or rug thoroughly</li>
+                                <li>Pay special attention to corners and under furniture</li>
+                                <li>Mop hard floor areas with appropriate floor cleaner</li>
+                                <li>Dry completely to prevent water marks</li>
+                                <li>Return furniture to their exact original positions</li>
+                            </ul>
+                            <p>A clean floor completely transforms the room's appearance.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 5)">
+                        <h3>✨ Step 6: Final Touch and Ambiance</h3>
+                        <div class="card-content">
+                            <p><strong>Creating the perfect atmosphere:</strong> Final details make all the difference.</p>
+                            <ul>
+                                <li>Adjust lighting to create a welcoming ambiance</li>
+                                <li>Open windows to ventilate if needed</li>
+                                <li>Check for any unpleasant odors and address them</li>
+                                <li>Adjust air conditioning/heating temperature</li>
+                                <li>Do a final 360-degree inspection</li>
+                            </ul>
+                            <p><strong>Final question:</strong> "Would I pay to stay in this space?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Test Your Knowledge</h3>
+                    <p>What's the first thing you should do when cleaning the living room?</p>
+                    <button class="demo-button" onclick="showResult('correct')">Collect and organize personal items</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Start vacuuming the floor</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Clean the windows first</button>
+                    <div class="demo-result" id="demoResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="section" id="project">
+        <div class="container">
+            <div class="section-content">
+                <h2>🌟 Why The Living Room Is Crucial</h2>
+                <p>The living room is where guests form their first impression of the space. Exceptional maintenance here:</p>
+                
+                <div class="cards-grid">
+                    <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3>👥 Creates First Impressions</h3>
+                        <p>Guests evaluate accommodation quality based on common spaces they first encounter.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <h3>💰 Justifies Premium Pricing</h3>
+                        <p>An immaculate space allows charging higher rates and receiving better reviews.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>🏡 Improves Community Life</h3>
+                        <p>A clean, organized space improves quality of life for all residents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-content">
+                <h2>📞 Join Our Community</h2>
+                <p style="text-align: center; font-size: 1.1rem;">Ready to be part of a space where excellence is the standard?</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="cta-button">Contact Us Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let completedSteps = 0;
+        const totalSteps = 6;
+
+        function toggleNav() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleCard(card, stepIndex) {
+            const isActive = card.classList.contains('active');
+            
+            // Close all cards first
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+                card.classList.add('active');
+                if (!card.dataset.completed) {
+                    card.dataset.completed = 'true';
+                    completedSteps++;
+                    updateProgress();
+                }
+            }
+        }
+
+        function updateProgress() {
+            const percentage = (completedSteps / totalSteps) * 100;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = Math.round(percentage) + '% Complete';
+            
+            if (percentage === 100) {
+                progressText.textContent = '🎉 Perfect Living Room!';
+                progressText.style.color = '#4CAF50';
+            }
+        }
+
+        function showResult(type) {
+            const resultDiv = document.getElementById('demoResult');
+            resultDiv.style.display = 'block';
+            
+            if (type === 'correct') {
+                resultDiv.innerHTML = '✅ Perfect! Always start by decluttering and organizing personal items. This creates a clean canvas for deep cleaning.';
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.color = '#155724';
+            } else {
+                resultDiv.innerHTML = '❌ Not quite! Remember: always start by collecting and organizing. You can\'t clean efficiently in a cluttered space.';
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some dynamic sparkle effects
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'floating-element sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 8000);
+        }
+
+        // Create sparkles periodically
+        setInterval(createSparkle, 4000);
+
+        // Create floating houses occasionally
+        function createFloatingHouse() {
+            const houses = ['🏠', '🛋️', '✨', '🧹'];
+            const house = document.createElement('div');
+            house.className = 'floating-element house';
+            house.textContent = houses[Math.floor(Math.random() * houses.length)];
+            house.style.left = Math.random() * 100 + '%';
+            house.style.top = Math.random() * 100 + '%';
+            house.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(house);
+            
+            setTimeout(() => {
+                house.remove();
+            }, 10000);
+        }
+
+        setInterval(createFloatingHouse, 8000);
+    </script>
+</body>
+</html>
