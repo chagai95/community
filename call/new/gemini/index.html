@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Our Awesome Community! 🥳</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* --- Universal Styles & Variables --- */
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #f9d74c;
+            --accent-color: #48dbfb;
+            --dark-color: #341f97;
+            --light-color: #f5f6fa;
+            --text-color: #4b4b4b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        h2 {
+           font-size: 2.5em;
+           text-align: center;
+           margin-bottom: 40px;
+           position: relative;
+        }
+
+        h2::after {
+            content: '✨';
+            position: absolute;
+            right: 10px;
+            font-size: 0.7em;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.5; }
+        }
+
+        /* --- Header & Intro --- */
+        .hero-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom-left-radius: 50% 20%;
+            border-bottom-right-radius: 50% 20%;
+        }
+
+        .hero-header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-header p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 20px auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 15px 35px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(72, 219, 251, 0.5);
+        }
+        
+        .note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #f5f6fa;
+        }
+
+        /* --- Main Content Cards --- */
+        .card-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.8em;
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .card ul, .card ol {
+            padding-left: 25px;
+        }
+
+        .card li {
+            margin-bottom: 15px;
+        }
+        
+        .final-card {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-card h2, .final-card h3 {
+            color: white;
+        }
+        
+        .final-card h2::after {
+           display: none; /* remove sparkle from last card */
+        }
+
+        .final-card ol li {
+            font-weight: 700;
+        }
+        
+        .final-card strong {
+            color: var(--secondary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 1.2em;
+            font-family: 'Pacifico', cursive;
+            color: var(--dark-color);
+        }
+        
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 2.8em;
+            }
+            h2 {
+                font-size: 2em;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .card-container {
+                /* Create a two-column layout for wider screens */
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <h1>Welcome to the Adventure!</h1>
+        <p>Hey there, future friend! 👋 So glad you're thinking of joining our awesome, chaotic, and super fun community. We made this page so you know exactly what you're getting into. Buckle up!</p>
+        <a href="https://tube.dev.displ.eu/w/3McWaMGTuKydHEAUvEDTCt" target="_blank" class="cta-button">Watch Our Intro Video! 🎥</a>
+        <p class="note">P.S. Don't forget to turn on captions for your language!</p>
+    </header>
+
+    <div class="container">
+        <main class="card-container">
+            <div class="card">
+                <h3>The Lowdown 📜</h3>
+                <p>We're a <strong>free community hostel</strong> running on good vibes, teamwork, and a whole lot of energy. We're on the lookout for folks who want to stick around for <strong>more than two weeks</strong> to really become part of the family.</p>
+                <p>Your first 2-3 days are a "vibe check" for everyone. It's like a first date—it has to feel right for both of us! After that, you'll be the one to say, "So... are we doing this?" 😄</p>
+            </div>
+            
+            <div class="card">
+                <h3>A Day in the Life ☀️</h3>
+                <ul>
+                    <li><strong>Rise & Shine! (No, really.)</strong> We're up between 7-9 AM. Sleeping all day isn't our jam. We wake each other up with smiles and maybe a little dance.</li>
+                    <li><strong>The Snoring Symphony 😴:</strong> If you snore, someone will gently nudge you. If you hear a snorer, you're on nudge duty! Be nice about it—we're all in this together.</li>
+                    <li><strong>Health is Wealth 💪:</strong> If you get sick, you'll need a backup plan. We can't have the whole community down with the sniffles! It's not personal, it's practical.</li>
+                    <li><strong>Always Have Plan B! ⛺:</strong> We're a project, not a hotel. Things can change. Having a backup plan (a tent, some cash, a friend's couch) is your superhero cape.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>The Philosophy 🧠</h3>
+                <p>Our whole deal is being <strong>active, proactive, and doing cool stuff together.</strong></p>
+                <ul>
+                    <li><strong>Find Your Focus:</strong> Pick an "area of focus" (like being the Kitchen King/Queen 🍳 or the Social Butterfly 🦋). It helps you learn the ropes and teach others. The goal? Find something you love to do, and someone you love doing it with!</li>
+                    <li><strong>No Burnout Allowed 🔥:</strong> Feeling overwhelmed? Just say so! Go for a walk, chill by the river, and come back when you're refreshed. Pushing yourself when you're drained helps no one. Communication is key!</li>
+                </ul>
+            </div>
+            
+             <div class="card">
+                <h3>The Nitty-Gritty Stuff 🚽</h3>
+                <p>Okay, real talk. The bathroom and kitchen are shared spaces with some rules.</p>
+                <ul>
+                    <li>At first, you might need to ask before using them or work around others' schedules. Trust is earned!</li>
+                    <li>We can't promise a hot, home-cooked meal every single day, but there are options and you can always ask.</li>
+                    <li>There are public toilets just a few minutes walk away. Think of it as a mini-adventure! 🚶‍♂️</li>
+                </ul>
+            </div>
+
+        </main>
+        
+        <section class="final-card">
+            <h2>Ready to Dive In? 🚀</h2>
+            <h3>Here’s Your Mission, Should You Choose to Accept It:</h3>
+            <ol>
+                <li><strong>Fill Out The Form:</strong> We'll send you a form. Fill it out ASAP to claim your spot on our sleeping plan!</li>
+                <li><strong>Join the Crew:</strong> A few days before you arrive, hop into our "House People" group chat. Don't miss the important memos!</li>
+                <li><strong>Coordinate Arrival:</strong> This is CRUCIAL. <strong>Do NOT show up unannounced!</strong> Message us the day you're coming. We'll send the secret address and the handshake (just kidding... maybe). No coordination = you might be standing outside alone, and that's just sad.</li>
+            </ol>
+        </section>
+    </div>
+
+    <footer>
+        <p>Can't wait to meet you!</p>
+    </footer>
+
+</body>
+</html>

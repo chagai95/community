@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Space - A Place to Be Human</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #1a1a2e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)" opacity="0.6"><animate attributeName="cy" values="20;80;20" dur="8s" repeatCount="indefinite"/></circle><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)" opacity="0.4"><animate attributeName="cx" values="80;20;80" dur="12s" repeatCount="indefinite"/></circle><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)" opacity="0.8"><animate attributeName="r" values="1;3;1" dur="6s" repeatCount="indefinite"/></circle></svg>') repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.8);
+            font-style: italic;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .cta-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none;
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .section:nth-child(odd) {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .section.dark {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .section.philosophy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .section h3 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .section p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .text-left {
+            text-align: left !important;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .philosophy-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .what-we-are-not {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            padding: 4rem 0;
+        }
+
+        .not-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .not-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .not-item .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .experience-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .experience-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .experience-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .story-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .story-quote {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-style: italic;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border-left: 5px solid rgba(255,255,255,0.5);
+        }
+
+        .challenges-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .challenge-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            border-left: 5px solid rgba(255,255,255,0.5);
+        }
+
+        .vision-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .vision-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 2rem 0;
+            align-items: flex-start;
+        }
+
+        .timeline-marker {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            margin-right: 2rem;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .interactive-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .join-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .join-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .join-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .join-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            color: white;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-marker {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .typing-effect {
+            border-right: 2px solid rgba(255,255,255,0.8);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: rgba(255,255,255,0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Connection Space</h1>
+            <p class="hero-subtitle">A Place Where You Can Always Come and Be With People</p>
+            <p class="hero-description">"Whenever you want to come and be with people, because you're lonely, you're feeling social, you want to network, you want to be more human, you want to feel more connection, you can get up, you can walk here, you can ring the bell and there's someone there."</p>
+            <div class="cta-group">
+                <a href="#what-we-are" class="cta-button primary">Discover Our Story</a>
+                <a href="#join" class="cta-button">Join Our Community</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="what-we-are" class="section philosophy">
+        <div class="container">
+            <h2 class="fade-in">What We Are</h2>
+            <p class="fade-in">We're offering a crowd. We're offering a crowd that is aware of the fact that they're there to be with other people.</p>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-card fade-in">
+                    <h3>🏠 A Living Space</h3>
+                    <p class="text-left">Right now we don't have people here 24-7, but a good 60-70% of the day, there's somebody here, accidentally. If you ring the bell and say hi, you get to have a conversation with someone.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <h3>🌍 Real Human Connection</h3>
+                    <p class="text-left">Maybe you can find people that are actually interested in meeting other people and not just strangers that are ignoring you the whole time.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <h3>💝 Unconditional Welcome</h3>
+                    <p class="text-left">Everyone is welcome. Some people are just a better fit for the project. Everyone who comes gets to say hi, gets to talk to someone, and knows there's a place for them to be.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="what-we-are-not">
+        <div class="container">
+            <h2 class="fade-in">What We're NOT</h2>
+            <p class="fade-in">We only want to offer one thing. We're very clear about what we don't provide:</p>
+            <div class="not-list">
+                <div class="not-item fade-in">
+                    <span class="icon">🛋️</span>
+                    <h3>Not Free Therapy</h3>
+                    <p>We don't offer free therapy sessions for people who come here.</p>
+                </div>
+                <div class="not-item fade-in">
+                    <span class="icon">💔</span>
+                    <h3>Not a Pickup Spot</h3>
+                    <p>We don't want to offer a place to pick up people. That's not what we're about.</p>
+                </div>
+                <div class="not-item fade-in">
+                    <span class="icon">💻</span>
+                    <h3>Not Your Office</h3>
+                    <p>We don't want people to come and put earphones on, take off their stinky shoes, and use it as their office.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section experience-section">
+        <div class="container">
+            <h2 class="fade-in">Real Stories from Our Space</h2>
+            <div class="experience-cards">
+                <div class="experience-card slide-in-left">
+                    <h3>The Washing Machine Repair</h3>
+                    <p>"This guy came to fix the washing machine and said, 'Oh my god, this was perfect for me because it's been so long since I did something active with my hands. And it was so nice to have everybody watching me do it, talking to me and then eating with me afterwards. The teamwork, that's what did it for him.'"</p>
+                </div>
+                <div class="experience-card slide-in-right">
+                    <h3>Folding Laundry Together</h3>
+                    <p>When someone young and flexible comes to visit, and there's washing to be folded, we might say: "Oh you came to visit us, that's so nice. Why don't you sit here and fold the washing with this other nice person?"</p>
+                </div>
+                <div class="experience-card slide-in-left">
+                    <h3>Learning to Connect</h3>
+                    <p>Part of being with people is learning to not be a burden on the people that you're with. We help people understand how to contribute while connecting.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section story-section">
+        <div class="container">
+            <h2 class="fade-in">Our Philosophy</h2>
+            <div class="story-quote fade-in">
+                "All I need is love, and I need to talk to someone, that's it. If you manage to do that in your mind, that's the ideal scenario."
+            </div>
+            <p class="fade-in">We believe in breaking down the barriers we create in our minds. Instead of being exclusive and picky, we encourage openness to genuine human connection regardless of background, culture, or language.</p>
+            
+            <div class="story-quote fade-in">
+                "Don't mind talking to the old black guy, because actually all I need is love, and I need to talk to someone, that's it."
+            </div>
+            
+            <p class="fade-in">If it's difficult for you to talk to someone from a different culture, or because of language barriers, and there are more people who speak your language, then we've reached a step forward. We're helping even more people, not only those looking for the basic connection we provide.</p>
+        </div>
+    </div>
+
+    <div class="section challenges-section">
+        <div class="container">
+            <h2 class="fade-in">Navigating Challenges</h2>
+            <p class="fade-in">Like any real community, we face challenges. Here's how we handle them:</p>
+            
+            <div class="challenge-item fade-in">
+                <h3>🎯 Maintaining Focus</h3>
+                <p>We have to be careful that people don't shift the focus of what we're trying to do. It's a delicate balance that can't be defined by rigid rules - it requires ongoing collective decisions.</p>
+            </div>
+            
+            <div class="challenge-item fade-in">
+                <h3>💰 Financial Sustainability</h3>
+                <p>Right now we don't have funds for the project. We need to find ways to sustain this space financially while maintaining our core mission of human connection.</p>
+            </div>
+            
+            <div class="challenge-item fade-in">
+                <h3>⚖️ Balancing Welcome with Boundaries</h3>
+                <p>Some people come and have huge appreciation for what we're doing. Others have little understanding. We try to explain slowly, and if someone continues to behave in ways that shift from our focus, we make collective decisions.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section vision-section">
+        <div class="container">
+            <h2 class="fade-in">Our Vision for the Future</h2>
+            <p class="fade-in">The ideal would be that all society starts behaving the way that we behave here - saying hi to each other, talking to each other, being nice to each other, feeling close to each other, liking each other.</p>
+            
+            <div class="vision-timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Today: Our Foundation</h3>
+                        <p>We've already reached our goal. People come, get filled with love and appreciation, and leave with this place in their mind where they think, "I can go there if I really need something."</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Tomorrow: Growth and Sustainability</h3>
+                        <p>If we find more local people and get more engagement, there's more chance this place manages to survive and cover its costs through room rentals while maintaining our mission.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>The Future: Expanding Connection</h3>
+                        <p>Create more places like this in Basel, Zurich, Geneva, London, different places in the world. Close the empty churches and jewelry stores, create spaces where people actually come together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section join-section" id="join">
+        <div class="container">
+            <h2 class="fade-in">How to Join Our Community</h2>
+            <p class="fade-in">There are many ways to be part of what we're building:</p>
+            
+            <div class="join-options">
+                <div class="join-card fade-in">
+                    <h3>🚪 Just Visit</h3>
+                    <p>Come whenever you want to be with people. Ring the bell, say hi, have a conversation. That's it.</p>
+                    <button class="cta-button" onclick="openModal('visit')">Learn More</button>
+                </div>
+                
+                <div class="join-card fade-in">
+                    <h3>🤝 Volunteer</h3>
+                    <p>Help with daily activities, repairs, or events. Experience the joy of contributing while connecting.</p>
+                    <button class="cta-button" onclick="openModal('volunteer')">Get Involved</button>
+                </div>
+                
+                <div class="join-card fade-in">
+                    <h3>🎨 Bring Events</h3>
+                    <p>Organize photography sessions, music events, or cultural activities that draw people together.</p>
+                    <button class="cta-button" onclick="openModal('events')">Share Ideas</button>
+                </div>
+                
+                <div class="join-card fade-in">
+                    <h3>💝 Become Regular</h3>
+                    <p>Join our core community of people who understand and live our values daily.</p>
+                    <button class="cta-button" onclick="openModal('regular')">Connect Deeply</button>
+                </div>
+            </div>
+            
+            <div class="interactive-stats">
+                <div class="stat-card fade-in">
+                    <span class="stat-number">60-70%</span>
+                    <p>of the day someone is here</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="stat-number">∞</span>
+                    <p>conversations waiting to happen</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="stat-number">1</span>
+                    <p>simple goal: human connection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Connection Space. A place for authentic human connection.</p>
+            <p>Remember: You're always welcome here, and there's always someone ready for genuine conversation.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="visitModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('visitModal')">&times;</span>
+            <h2>Just Visit Us 👋</h2>
+            <p>The simplest way to experience our community:</p>
+            <ul style="text-align: left; margin: 1rem 0; padding-left: 2rem;">
+                <li>Come whenever you want to be with people</li>
+                <li>Ring the bell or walk through our open door</li>
+                <li>Say hi - that's literally it</li>
+                <li>Have a conversation, short or long</li>
+                <li>Leave knowing you have a place to return to</li>
+            </ul>
+            <p><strong>No appointment needed. No expectations. Just genuine human connection.</strong></p>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('volunteerModal')">&times;</span>
+            <h2>Volunteer With Us 🤝</h2>
+            <p>Join our community through meaningful contribution:</p>
+            <ul style="text-align: left; margin: 1rem 0; padding-left: 2rem;">
+                <li>Help with daily activities like cooking or cleaning</li>
+                <li>Assist with repairs and maintenance</li>
+                <li>Welcome new visitors and explain our philosophy</li>
+                <li>Participate in community discussions and decisions</li>
+                <li>Experience the joy of working alongside others</li>
+            </ul>
+            <p><strong>Remember:</strong> Part of being with people is learning to not be a burden but a contributor to the community you're joining.</p>
+        </div>
+    </div>
+
+    <div id="eventsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('eventsModal')">&times;</span>
+            <h2>Bring Events & Culture 🎨</h2>
+            <p>Help us attract people through meaningful activities:</p>
+            <ul style="text-align: left; margin: 1rem 0; padding-left: 2rem;">
+                <li>Photography workshops and sessions</li>
+                <li>Music performances (like handpan sessions)</li>
+                <li>Art exhibitions and creative workshops</li>
+                <li>Cultural exchange events</li>
+                <li>Any activity that brings people together</li>
+            </ul>
+            <p><strong>The goal:</strong> Even if only one in ten event attendees becomes interested in our community, that's worth it. These events help people discover what we're really about.</p>
+        </div>
+    </div>
+
+    <div id="regularModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('regularModal')">&times;</span>
+            <h2>Become Part of Our Core 💝</h2>
+            <p>For those who truly understand and want to live our values:</p>
+            <ul style="text-align: left; margin: 1rem 0; padding-left: 2rem;">
+                <li>Be here regularly, becoming part of the 60-70% presence</li>
+                <li>Help guide new visitors and explain our philosophy</li>
+                <li>Participate in collective decisions about community direction</li>
+                <li>Help us maintain focus while staying welcoming</li>
+                <li>Contribute to our financial sustainability when possible</li>
+            </ul>
+            <p><strong>This is for people who've fallen in love with what we're doing</strong> and want to help create more spaces like this in the world.</p>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced animation observers
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal functionality
+        function openModal(type) {
+            const modalId = type + 'Modal';
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive stats counter
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach((stat, index) => {
+                if (index === 0) { // 60-70% stat
+                    let start = 0;
+                    const end = 70;
+                    const increment = end / 100;
+                    const timer = setInterval(() => {
+                        start += increment;
+                        if (start >= end) {
+                            stat.textContent = '60-70%';
+                            clearInterval(timer);
+                        } else {
+                            stat.textContent = Math.floor(start) + '%';
+                        }
+                    }, 20);
+                }
+            });
+        }
+
+        // Trigger stats animation when section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.interactive-stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Dynamic background particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 6 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.backgroundColor = `rgba(255,255,255,${Math.random() * 0.3 + 0.1})`;
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            
+            document.body.appendChild(particle);
+            
+            // Animate particle
+            const duration = Math.random() * 3000 + 2000;
+            const drift = (Math.random() - 0.5) * 100;
+            
+            particle.animate([
+                { 
+                    transform: 'translateY(0px) translateX(0px)',
+                    opacity: 0
+                },
+                { 
+                    transform: `translateY(-${window.innerHeight + 100}px) translateX(${drift}px)`,
+                    opacity: 1
+                },
+                { 
+                    transform: `translateY(-${window.innerHeight + 200}px) translateX(${drift * 2}px)`,
+                    opacity: 0
+                }
+            ], {
+                duration: duration,
+                easing: 'ease-out'
+            }).onfinish = () => {
+                particle.remove();
+            };
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 800);
+
+        // Typing effect for hero subtitle
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            element.classList.add('typing-effect');
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.remove('typing-effect');
+                }
+            }
+            type();
+        }
+
+        // Trigger typing effect after page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const subtitle = document.querySelector('.hero-subtitle');
+                if (subtitle) {
+                    const originalText = subtitle.textContent;
+                    typeWriter(subtitle, originalText, 80);
+                }
+            }, 1000);
+        });
+
+        // Interactive philosophy cards
+        document.querySelectorAll('.philosophy-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateY(0)';
+            });
+        });
+
+        // Experience cards storytelling effect
+        document.querySelectorAll('.experience-card').forEach((card, index) => {
+            card.addEventListener('click', function() {
+                // Add a subtle pulse effect when clicked
+                this.style.animation = 'pulse 0.6s ease-in-out';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 600);
+            });
+        });
+
+        // Dynamic quote rotation
+        const quotes = [
+            "All we want is you have a place where you can come and there will be people there.",
+            "You get to say hi, you get to talk to them and that's it, that's it.",
+            "People come, get filled with love, appreciation, and leave, and have this place in their mind.",
+            "The ideal would be that all society starts behaving the way that we behave here."
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteElements = document.querySelectorAll('.story-quote');
+
+        function rotateQuotes() {
+            if (quoteElements.length > 1) {
+                quoteElements.forEach((quote, index) => {
+                    if (index === currentQuoteIndex) {
+                        quote.style.opacity = '1';
+                        quote.style.transform = 'translateY(0)';
+                    } else {
+                        quote.style.opacity = '0.3';
+                        quote.style.transform = 'translateY(20px)';
+                    }
+                });
+                
+                currentQuoteIndex = (currentQuoteIndex + 1) % quoteElements.length;
+            }
+        }
+
+        // Start quote rotation
+        setInterval(rotateQuotes, 4000);
+
+        // Add hover effects to timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const marker = this.querySelector('.timeline-marker');
+                marker.style.transform = 'scale(1.5)';
+                marker.style.background = '#f093fb';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const marker = this.querySelector('.timeline-marker');
+                marker.style.transform = 'scale(1)';
+                marker.style.background = '#667eea';
+            });
+        });
+
+        // Enhanced not-items interaction
+        document.querySelectorAll('.not-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.icon');
+                icon.style.transform = 'rotateY(180deg) scale(1.2)';
+                icon.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.icon');
+                icon.style.transform = 'rotateY(0deg) scale(1)';
+            });
+        });
+
+        // Join cards interactive effects
+        document.querySelectorAll('.join-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(255,255,255,0.25)';
+                this.style.borderColor = 'rgba(255,255,255,0.5)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255,255,255,0.1)';
+                this.style.borderColor = 'rgba(255,255,255,0.2)';
+            });
+        });
+
+        // Challenge items expand on hover
+        document.querySelectorAll('.challenge-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.borderLeftWidth = '10px';
+                this.style.transform = 'translateX(10px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.borderLeftWidth = '5px';
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Add scroll progress indicator
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            let progressBar = document.querySelector('.scroll-progress');
+            if (!progressBar) {
+                progressBar = document.createElement('div');
+                progressBar.className = 'scroll-progress';
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: ${scrollPercent}%;
+                    height: 4px;
+                    background: linear-gradient(90deg, #667eea, #764ba2);
+                    z-index: 9999;
+                    transition: width 0.1s ease;
+                `;
+                document.body.appendChild(progressBar);
+            } else {
+                progressBar.style.width = scrollPercent + '%';
+            }
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+
+        // Easter egg: konami code for special message
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // up up down down left right left right b a
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                showEasterEgg();
+                konamiCode = [];
+            }
+        });
+
+        function showEasterEgg() {
+            const easter = document.createElement('div');
+            easter.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 2rem;
+                    border-radius: 20px;
+                    text-align: center;
+                    z-index: 10000;
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                ">
+                    <h3>🎉 You found the secret! 🎉</h3>
+                    <p>You're clearly someone who pays attention to details.<br>
+                    That's exactly the kind of person who would thrive in our community!</p>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="margin-top: 1rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); 
+                                   border: none; border-radius: 25px; color: white; cursor: pointer;">
+                        Come visit us! 👋
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(easter);
+            
+            setTimeout(() => {
+                if (easter.parentElement) {
+                    easter.remove();
+                }
+            }, 5000);
+        }
+
+        // Performance optimization: lazy load animations
+        const lazyAnimationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add specific animations based on element type
+                    if (entry.target.classList.contains('philosophy-card')) {
+                        entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    }
+                    lazyAnimationObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        // Observe elements for lazy animation loading
+        document.querySelectorAll('.philosophy-card, .experience-card, .join-card').forEach(el => {
+            lazyAnimationObserver.observe(el);
+        });
+    </script>
+
+    <!-- Additional CSS for new animations -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-progress {
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero-description {
+                font-size: 0.9rem;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                margin: 15% auto;
+                padding: 1.5rem;
+            }
+            
+            .not-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .experience-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .join-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .interactive-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus states for better accessibility */
+        .cta-button:focus,
+        button:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.8);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            .hero::before,
+            .modal,
+            .scroll-progress {
+                display: none !important;
+            }
+            
+            .section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</body>
+</html>

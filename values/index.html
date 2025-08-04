@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Values - Stay Active, Stay Connected</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .back-to-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-home:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .mission-card h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .mission-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.8rem;
+        }
+
+        .value-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .value-card ul {
+            color: #666;
+            padding-left: 20px;
+        }
+
+        .value-card li {
+            margin-bottom: 8px;
+        }
+
+        .warning-card {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .warning-card h3 {
+            color: #d63031;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .places-card {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .places-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .place-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .place-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .places-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-card, .header, .mission-card, .places-card, .warning-card, .footer {
+                padding: 20px;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-to-home">🏠 Back to Home</a>
+
+        <div class="header">
+            <h1>🚀 Project Values</h1>
+            <p>Stay Active, Stay Connected, Stay Engaged</p>
+        </div>
+
+        <div class="mission-card pulse">
+            <h2>🎯 Our Mission</h2>
+            <p>We're here to socialize, connect, and build something amazing together. Our space thrives on active energy where people come together to collaborate, create, and support each other while maintaining a welcoming atmosphere for everyone.</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <h3><span class="icon">⚡</span>Be Proactive</h3>
+                <p>Being proactive is at the heart of our community. This means:</p>
+                <ul>
+                    <li>Taking initiative instead of waiting to be asked</li>
+                    <li>Asking "How can I help?" rather than waiting for direction</li>
+                    <li>Staying engaged and present in the moment</li>
+                    <li>Contributing to the positive energy of the space</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <h3><span class="icon">🎯</span>Check Tasks Daily</h3>
+                <p>Stay connected with what needs to be done:</p>
+                <ul>
+                    <li>Review available tasks each day</li>
+                    <li>Find ways to contribute to ongoing projects</li>
+                    <li>Collaborate with others on shared goals</li>
+                    <li>Help maintain and improve our space</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <h3><span class="icon">🤝</span>Do Things Together</h3>
+                <p>Collaboration and connection are key:</p>
+                <ul>
+                    <li>Work alongside others whenever possible</li>
+                    <li>Share knowledge and skills</li>
+                    <li>Create an atmosphere of mutual support</li>
+                    <li>Enjoy both active collaboration and quiet coexistence</li>
+                </ul>
+            </div>
+
+            <div class="value-card">
+                <h3><span class="icon">🔥</span>Maintain Active Energy</h3>
+                <p>Keep the space energized and productive:</p>
+                <ul>
+                    <li>Stay engaged when you're in the space</li>
+                    <li>Avoid prolonged passive activities</li>
+                    <li>Take breaks outside when you need to recharge</li>
+                    <li>Contribute to a focused, productive atmosphere</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-card">
+            <h3><span class="icon">⚡</span>Fast-Paced Environment</h3>
+            <p>Our project moves quickly and requires active participation. If you're feeling overwhelmed, that's completely normal! Take a walk, visit one of the recommended spaces below, and return when you're ready to re-engage. This helps maintain the energy everyone needs to thrive.</p>
+        </div>
+
+        <div class="places-card">
+            <h3>🌟 Places to Recharge</h3>
+            <p>When you need a break from the active energy, here are great places to relax and recharge:</p>
+            
+            <div class="places-grid">
+                <div class="place-item">
+                    <strong>🏞️ Parks & Nature</strong>
+                    <p>Beautiful parks with grass and benches</p>
+                </div>
+                <div class="place-item">
+                    <strong>🏃‍♂️ Riverside</strong>
+                    <p>Perfect for walks or runs</p>
+                </div>
+                <div class="place-item">
+                    <strong>☕ Starbucks</strong>
+                    <p>Comfortable couches, no purchase required</p>
+                </div>
+                <div class="place-item">
+                    <strong>🛒 Supermarkets</strong>
+                    <p>Some have relaxation areas inside</p>
+                </div>
+                <div class="place-item">
+                    <strong>🍺 Local Bars</strong>
+                    <p>Cozy spots like Erupt with comfortable seating</p>
+                </div>
+                <div class="place-item">
+                    <strong>🏨 Hotel Lobbies</strong>
+                    <p>Social spaces with comfortable seating</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 <strong>Remember:</strong> We're not trying to force anyone to do anything. We're creating a space where people who want to socialize, collaborate, and build something meaningful can thrive together. If our values align with yours, you'll love being part of this community!</p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.value-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            // Add floating animation to icons
+            const icons = document.querySelectorAll('.icon');
+            icons.forEach((icon, index) => {
+                icon.style.animation = `float 3s ease-in-out infinite ${index * 0.5}s`;
+            });
+        });
+
+        // Add floating keyframe animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

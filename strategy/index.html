@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb Operations Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .priority-indicator {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .high { background: #ff4757; color: white; }
+        .medium { background: #ffa502; color: white; }
+        .low { background: #2ed573; color: white; }
+
+        .section {
+            margin: 0;
+            background: white;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #4834d4, #686de0);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #3742fa, #5352ed);
+            transform: translateY(-2px);
+        }
+
+        .section-header::after {
+            content: '▼';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+        }
+
+        .section-header.active::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #f8f9fa;
+        }
+
+        .section-content.active {
+            max-height: 2000px;
+        }
+
+        .task-list {
+            padding: 1.5rem;
+        }
+
+        .task {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #ddd;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .task.completed {
+            opacity: 0.7;
+            border-left-color: #2ed573;
+            background: #f1f9f5;
+        }
+
+        .task.high-priority {
+            border-left-color: #ff4757;
+        }
+
+        .task.medium-priority {
+            border-left-color: #ffa502;
+        }
+
+        .task.low-priority {
+            border-left-color: #2ed573;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .task-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            border-top: 1px solid #eee;
+            padding-top: 0;
+        }
+
+        .task-details.active {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+
+        .task-steps {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .task-steps li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f1f1;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .task-steps li:before {
+            content: '◦';
+            position: absolute;
+            left: 0.5rem;
+            color: #6c757d;
+            font-weight: bold;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .apartment-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+        }
+
+        .apartment-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .room {
+            background: #f8f9fa;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        .pricing-info {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .template-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .interactive-element {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            display: inline-block;
+        }
+
+        .interactive-element:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .completion-stats {
+            background: #e8f5e8;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .task-list {
+                padding: 1rem;
+            }
+            
+            .task {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Airbnb Operations Guide</h1>
+            <p>Bern & Nidau Projects Management</p>
+        </div>
+
+        <div class="completion-stats">
+            <h3>Overall Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p><span id="completed-tasks">0</span> of <span id="total-tasks">0</span> tasks completed</p>
+        </div>
+
+        <!-- HIGH PRIORITY SECTION -->
+        <div class="section">
+            <div class="section-header active" onclick="toggleSection(this)">
+                <div class="section-title">🚨 Immediate Actions</div>
+                <div class="section-subtitle">Critical tasks that need attention now</div>
+            </div>
+            <div class="section-content active">
+                <div class="task-list">
+                    <div class="task high-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator high">HIGH PRIORITY</div>
+                        <div class="task-title">Create Whole Apartment Video</div>
+                        <div class="task-description">Professional video showcasing the complete 4-bedroom apartment for high-value bookings</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Clean the apartment thoroughly</li>
+                                <li>Prepare nice blankets on all beds</li>
+                                <li>Put towels and chocolate on beds in a nice way</li>
+                                <li>Hide everything that looks like clutter</li>
+                                <li>Walk around explaining each part of the apartment</li>
+                                <li>Upload to YouTube as unlisted video titled "Full Video Apartment"</li>
+                            </ol>
+                            <div class="template-box">
+                                GitHub Issue Template:<br>
+                                Title: "Make a video of the whole apartment"<br>
+                                Label: High Priority<br>
+                                Post in group: "Hi everyone, could we all get together and do this high priority ticket tonight? We need to clean the apartment and take a really nice video of it."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task high-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator high">HIGH PRIORITY</div>
+                        <div class="task-title">Generate 5-Star Reviews</div>
+                        <div class="task-description">Use project participants to build trust and credibility</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Message every person leaving the project</li>
+                                <li>Explain the importance for project continuation</li>
+                                <li>Send them specific listing links</li>
+                                <li>Change price to very cheap (10 francs for one day)</li>
+                                <li>Refund them after booking</li>
+                                <li>Guide them on realistic positive reviews</li>
+                            </ol>
+                            <div class="template-box">
+                                Message Template:<br>
+                                "Hey, I'm Faith. I'm part of the team that makes sure this project can continue. We need to make money to compensate for the project. Would you help by leaving a 5-star review on Airbnb? Just book this listing, we'll set a cheap price and refund you."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task high-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator high">HIGH PRIORITY</div>
+                        <div class="task-title">Organize Listing Strategy</div>
+                        <div class="task-description">Match listings to appropriate videos and templates</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Create organized spreadsheet of all listings</li>
+                                <li>Match each listing to correct apartment/rooms</li>
+                                <li>Assign appropriate video content for each</li>
+                                <li>Create template responses for each scenario</li>
+                                <li>Set up decision tree for booking inquiries</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROPERTIES OVERVIEW -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">🏢 Properties Overview</div>
+                <div class="section-subtitle">Know your locations and capabilities</div>
+            </div>
+            <div class="section-content">
+                <div class="task-list">
+                    <div class="apartment-card">
+                        <div class="apartment-title">🏙️ Bern Central Apartment</div>
+                        <div class="location-info">
+                            <strong>📍 Gutenbergstrasse 27, Bern</strong><br>
+                            5 minutes walk from Central Station<br>
+                            Extremely central location
+                        </div>
+                        <div class="room-grid">
+                            <div class="room">Room 1<br>22.9 m²<br>Available for rent</div>
+                            <div class="room">Room 2<br>16 m²<br>Frank's room<br>200+ CHF/night</div>
+                            <div class="room">Project Room 1<br>27 m²<br>Connected spaces</div>
+                            <div class="room">Project Room 2<br>19 m²<br>Connected spaces</div>
+                        </div>
+                        <div class="pricing-info">
+                            <strong>Pricing Strategy:</strong><br>
+                            • Single room: 250+ CHF/night minimum<br>
+                            • Whole apartment: 500+ CHF/night<br>
+                            • Project included: Cheaper rates<br>
+                            • No project: Higher rates, warn about activity
+                        </div>
+                    </div>
+
+                    <div class="apartment-card">
+                        <div class="apartment-title">🚄 Nidau Apartment</div>
+                        <div class="location-info">
+                            <strong>📍 Schwarzenbergstrasse 79, Nidau</strong><br>
+                            18 minutes by train from Bern Central<br>
+                            1 minute walk from Nidau Station
+                        </div>
+                        <div class="room-grid">
+                            <div class="room">Small Room<br>Available</div>
+                            <div class="room">Medium Room<br>Available</div>
+                            <div class="room">Large Room<br>Available</div>
+                            <div class="room">Living Room<br>Hostel concept</div>
+                        </div>
+                        <div class="pricing-info">
+                            <strong>Options:</strong><br>
+                            • Individual rooms<br>
+                            • Whole apartment (expensive)<br>
+                            • Whole apartment + living room sleepers (cheaper)<br>
+                            • Hostel concept for festivals
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDIUM PRIORITY -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">⚡ Revenue Optimization</div>
+                <div class="section-subtitle">Pricing and booking strategies</div>
+            </div>
+            <div class="section-content">
+                <div class="task-list">
+                    <div class="task medium-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator medium">MEDIUM PRIORITY</div>
+                        <div class="task-title">Competitive Price Research</div>
+                        <div class="task-description">Research market rates for different scenarios and dates</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Check Booking.com for similar properties</li>
+                                <li>Research Airbnb competitors in area</li>
+                                <li>Compare hotel prices for group bookings</li>
+                                <li>Check hostel rates for budget options</li>
+                                <li>Identify special events and festivals (like July 16-20)</li>
+                                <li>Create dynamic pricing calendar</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="task medium-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator medium">MEDIUM PRIORITY</div>
+                        <div class="task-title">Create Multiple Listing Variants</div>
+                        <div class="task-description">Diversify offerings to attract different customer types</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li><strong>Whole apartment listings:</strong> Luxury vs. Budget with living room sleepers</li>
+                                <li><strong>Target-specific listings:</strong> Women only, Families, Tourists</li>
+                                <li><strong>Project-related listings:</strong> With project (cheaper) vs. Without project (higher price)</li>
+                                <li><strong>Group size variants:</strong> 5 people, 10 people, 15 people</li>
+                                <li><strong>Duration-based:</strong> Minimum 3-day bookings, Weekly discounts</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="task medium-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator medium">MEDIUM PRIORITY</div>
+                        <div class="task-title">Optimize Airbnb Settings</div>
+                        <div class="task-description">Configure pricing and availability settings</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Set high cleaning fees for short stays</li>
+                                <li>Configure 3-day minimum bookings</li>
+                                <li>Unblock expired bookings from calendar</li>
+                                <li>Set seasonal pricing for events</li>
+                                <li>Enable instant book for trusted guests</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMMUNICATION TEMPLATES -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">💬 Communication Templates</div>
+                <div class="section-subtitle">Standardized responses for efficiency</div>
+            </div>
+            <div class="section-content">
+                <div class="task-list">
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">ORGANIZATION</div>
+                        <div class="task-title">Booking Redirect Templates</div>
+                        <div class="task-description">Templates for when listed apartment is "unavailable"</div>
+                        <div class="task-details">
+                            <div class="template-box">
+                                <strong>Redirect Template:</strong><br>
+                                "Hi! I'm so sorry, the apartment you tried to book just got booked today by someone else. But we have another apartment for you - it's a little further away but still very convenient. Would you be interested? Here's the video of the other place and the address..."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">ORGANIZATION</div>
+                        <div class="task-title">Privacy Protection Scripts</div>
+                        <div class="task-description">Explain fake addresses and late address sharing</div>
+                        <div class="task-details">
+                            <div class="template-box">
+                                <strong>Privacy Explanation:</strong><br>
+                                "We had problems with neighbors and difficult people, so we don't share the exact address until after booking. We'll pick you up from the station for check-in. This is part of our process to protect the location and ensure a smooth experience for everyone."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">ORGANIZATION</div>
+                        <div class="task-title">Scenario-Based Responses</div>
+                        <div class="task-description">Different templates for different guest types</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li><strong>Large groups:</strong> Station pickup, noise control reminders</li>
+                                <li><strong>Families:</strong> Family-friendly amenities emphasis</li>
+                                <li><strong>Budget travelers:</strong> Hostel concept explanation</li>
+                                <li><strong>Luxury seekers:</strong> Premium service and space highlights</li>
+                                <li><strong>Difficult guests:</strong> Higher pricing and stricter terms</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OPERATIONAL PROCEDURES -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">⚙️ Standard Operating Procedures</div>
+                <div class="section-subtitle">Day-to-day operational guidelines</div>
+            </div>
+            <div class="section-content">
+                <div class="task-list">
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">OPERATIONS</div>
+                        <div class="task-title">Booking Decision Matrix</div>
+                        <div class="task-description">When to accept bookings and at what price</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li><strong>Easy guests + Week stay:</strong> Accept cheaper rates (500 CHF/week example)</li>
+                                <li><strong>Difficult guests:</strong> Higher pricing automatically</li>
+                                <li><strong>Whole apartment + 1000+ CHF:</strong> Move everyone out</li>
+                                <li><strong>Single room + 200+ CHF/night:</strong> Check calendar availability</li>
+                                <li><strong>Project participants:</strong> Prefer off-Airbnb direct booking</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">OPERATIONS</div>
+                        <div class="task-title">Airbnb vs Direct Booking</div>
+                        <div class="task-description">When to use Airbnb platform vs direct booking</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li><strong>Use Airbnb when:</strong> Booking over 500 CHF, need dispute protection</li>
+                                <li><strong>Avoid Airbnb when:</strong> Small amounts, trusted guests, project participants</li>
+                                <li><strong>Always try direct first:</strong> Ask guests if they prefer off-platform</li>
+                                <li><strong>Request advance payment:</strong> Before arrival for direct bookings</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">OPERATIONS</div>
+                        <div class="task-title">Project Integration Management</div>
+                        <div class="task-description">Balance project activities with guest experience</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li><strong>Project-included bookings:</strong> Lower prices, explain community aspect</li>
+                                <li><strong>Project-excluded bookings:</strong> Higher prices, close project room doors</li>
+                                <li><strong>Whole apartment takeover:</strong> Move all project participants temporarily</li>
+                                <li><strong>Noise management:</strong> Set quiet hours and guidelines</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">OPERATIONS</div>
+                        <div class="task-title">Calendar and Availability Management</div>
+                        <div class="task-description">Keep calendars updated and available</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Daily check for expired bookings to unblock</li>
+                                <li>Update availability after successful bookings</li>
+                                <li>Block calendars when project needs space</li>
+                                <li>Coordinate between Bern and Nidau availability</li>
+                                <li>Mark special event dates with premium pricing</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GROWTH STRATEGIES -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">📈 Growth & Scaling</div>
+                <div class="section-subtitle">Long-term development strategies</div>
+            </div>
+            <div class="section-content">
+                <div class="task-list">
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">GROWTH</div>
+                        <div class="task-title">Volunteer Task Delegation</div>
+                        <div class="task-description">Use project participants for operational help</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Create GitHub issues for needed tasks</li>
+                                <li>Post regularly in project group chat</li>
+                                <li>Contact people privately for urgent needs</li>
+                                <li>Guide volunteers through video calls</li>
+                                <li>Connect long-term volunteers directly with Faith</li>
+                            </ol>
+                            <div class="template-box">
+                                Group Message Template:<br>
+                                "Hi everyone, could someone do us a huge favor and take care of this high priority ticket tonight? [link to GitHub issue] We need to clean the apartment and take a really nice video of it."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task low-priority" onclick="toggleTask(this)">
+                        <div class="priority-indicator low">GROWTH</div>
+                        <div class="task-title">Review Collection System</div>
+                        <div class="task-description">Systematic approach to building credibility</div>
+                        <div class="task-details">
+                            <ol class="task-steps">
+                                <li>Target every departing project participant</li>
+                                <li>Create different review types for different listings</li>
+                                <li>For project listings: "Amazing time, met great people"</li>
+                                <li>For non-project listings: "Some people there but didn't bother me"</li>
+                                <li>Make reviews sound realistic and positive</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="floating-action" onclick="scrollToTop()" title="Back to top">
+            ↑
+        </button>
+    </div>
+
+    <script>
+        let completedTasks = 0;
+        let totalTasks = 0;
+
+        function initializePage() {
+            // Count total tasks
+            totalTasks = document.querySelectorAll('.task').length;
+            document.getElementById('total-tasks').textContent = totalTasks;
+            
+            // Load saved task states
+            loadTaskStates();
+            updateProgress();
+        }
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            if (isActive) {
+                content.classList.remove('active');
+                header.classList.remove('active');
+            } else {
+                content.classList.add('active');
+                header.classList.add('active');
+            }
+        }
+
+        function toggleTask(task) {
+            const details = task.querySelector('.task-details');
+            const isActive = details.classList.contains('active');
+            
+            if (isActive) {
+                details.classList.remove('active');
+            } else {
+                details.classList.add('active');
+            }
+            
+            // Toggle completed state on double click
+            task.addEventListener('dblclick', function() {
+                toggleTaskCompletion(task);
+            });
+        }
+
+        function toggleTaskCompletion(task) {
+            const isCompleted = task.classList.contains('completed');
+            
+            if (isCompleted) {
+                task.classList.remove('completed');
+                completedTasks--;
+            } else {
+                task.classList.add('completed');
+                completedTasks++;
+            }
+            
+            saveTaskState(task);
+            updateProgress();
+            
+            // Add completion animation
+            if (!isCompleted) {
+                task.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    task.style.transform = '';
+                }, 200);
+            }
+        }
+
+        function updateProgress() {
+            const progressFill = document.querySelector('.progress-fill');
+            const completedElement = document.getElementById('completed-tasks');
+            
+            const percentage = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+            progressFill.style.width = percentage + '%';
+            completedElement.textContent = completedTasks;
+        }
+
+        function saveTaskState(task) {
+            const taskTitle = task.querySelector('.task-title').textContent;
+            const isCompleted = task.classList.contains('completed');
+            
+            let savedTasks = JSON.parse(localStorage.getItem('airbnbTasks') || '{}');
+            savedTasks[taskTitle] = isCompleted;
+            localStorage.setItem('airbnbTasks', JSON.stringify(savedTasks));
+        }
+
+        function loadTaskStates() {
+            const savedTasks = JSON.parse(localStorage.getItem('airbnbTasks') || '{}');
+            completedTasks = 0;
+            
+            document.querySelectorAll('.task').forEach(task => {
+                const taskTitle = task.querySelector('.task-title').textContent;
+                if (savedTasks[taskTitle]) {
+                    task.classList.add('completed');
+                    completedTasks++;
+                }
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize page when loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to interactive elements
+            const interactiveElements = document.querySelectorAll('.interactive-element');
+            interactiveElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    this.style.background = 'linear-gradient(135deg, #00b894, #00a085)';
+                    setTimeout(() => {
+                        this.style.background = 'linear-gradient(135deg, #a29bfe, #6c5ce7)';
+                    }, 150);
+                });
+            });
+            
+            // Add progress celebration
+            const progressFill = document.querySelector('.progress-fill');
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                        const width = parseFloat(progressFill.style.width);
+                        if (width === 100) {
+                            document.body.style.background = 'linear-gradient(135deg, #00b894, #00a085)';
+                            setTimeout(() => {
+                                document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                            }, 2000);
+                        }
+                    }
+                });
+            });
+            
+            observer.observe(progressFill, { attributes: true });
+        });
+    </script>

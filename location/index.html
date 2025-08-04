@@ -1,0 +1,504 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Staying in Bern! 🏠</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTUgMTVMMTYgNEwyNyAxNVYyNkgyMVYyMEgxMVYyNkg1VjE1WiIgZmlsbD0iIzMzMzMzMyIvPgo8L3N2Zz4K">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .back-to-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-home:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .house-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .hello-message {
+            background: linear-gradient(135deg, #48cae4, #0077b6);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+        }
+        
+        .important {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+        
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: block;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            position: relative;
+        }
+        
+        .btn-whatsapp::before {
+            content: "👑 BEST OPTION";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .btn-website {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+        
+        .steps {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 1.1em;
+        }
+        
+        .step-content {
+            flex: 1;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 0;
+        }
+        
+        li {
+            list-style: none;
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        
+        li:before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f1f2f6;
+            border-radius: 15px;
+            color: #666;
+        }
+        
+        .contact-section {
+            background: #e8f4fd;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+            text-align: center;
+        }
+        
+        .contact-buttons-inline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .btn-small {
+            display: block;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .btn-phone {
+            background: linear-gradient(135deg, #34c759, #30d158);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-phone:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #17a2b8;
+        }
+        
+        @media (max-width: 600px) {
+            .contact-buttons-inline {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-to-home">← Back to Home</a>
+    <div class="container">
+        <a href="https://stayinginbern.ch" class="back-to-home">🏠 Back to Home</a>
+        <div class="header">
+            <div class="house-logo">🏠</div>
+            <h1>Welcome to Staying in Bern!</h1>
+            <div class="subtitle">Free Community Hostel ❤️</div>
+        </div>
+        
+        <div class="hello-message">
+            <p>👋 Hello! We're so excited that you found us on Google Maps! 🗺️✨</p>
+        </div>
+        
+        <div class="section contact-section">
+            <h2>📞 How to reach us</h2>
+            <div class="contact-info">
+                <p><strong>📱 WhatsApp is preferred!</strong> We respond faster and it's easier for us to help you.</p>
+                <p>📞 If you don't have WhatsApp or it's urgent, you can call. Keep trying if we don't answer right away!</p>
+                <p><strong>Phone: +41 78 316 67 27</strong></p>
+                <p><em>Remember: We're volunteers, so we're not available 24/7!</em></p>
+            </div>
+            
+            <div class="contact-buttons-inline">
+                <a href="https://wa.me/41783166727?text=Hi!%20I%20found%20you%20on%20Google%20Maps%2C%20my%20name%20is%20_EnterNameHere_%20%2C%20let%27s%20chat!" class="btn btn-small btn-whatsapp">
+                    💬 WhatsApp us (Recommended!)
+                </a>
+                <button onclick="handlePhoneClick()" class="btn btn-small btn-phone">
+                    📞 Call us (+41 78 316 67 27)
+                </button>
+            </div>
+        </div>
+
+        <script>
+        function handlePhoneClick() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const phoneNumber = '+41783166727';
+            
+            if (isMobile) {
+                window.open('tel:' + phoneNumber);
+            } else {
+                navigator.clipboard.writeText(phoneNumber).then(function() {
+                    alert('Phone number copied to clipboard: ' + phoneNumber);
+                }).catch(function() {
+                    prompt('Copy this phone number:', phoneNumber);
+                });
+            }
+        }
+        </script>
+        
+
+        
+        <div class="section warning">
+            <h2>⚠️ Important: Please Call First!</h2>
+            <p><strong>DO NOT come to our address without calling us first!</strong> Sometimes there's no one here to let you in, and we want to make sure we can properly welcome you 🤗</p>
+        </div>
+        
+        <div class="section info">
+            <h2>☕ What to do while waiting</h2>
+            <p>If you're in the area and waiting for us, you're <span class="highlight">totally welcome to sit at the nearby Starbucks!</span> Here's what you should know:</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">You don't need to buy anything - just sit and wait for us to pick you up there</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Use the free WiFi to contact us and be patient until we answer</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Tell the staff you're waiting for us - <strong>we'll buy you a coffee when we arrive! 😎</strong></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">You can also just wait outside if you prefer not to sit inside</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🕐 We're volunteers, not 24/7</h2>
+            <p>We don't have 24/7 phone service because we're a <span class="highlight">volunteer-based project</span>. Please be patient with our response times - we promise we'll get back to you! ❤️</p>
+        </div>
+        
+        <div class="section important">
+            <h2>🏠 How our process works</h2>
+            <p>You cannot just show up at our apartments or main location (we have a few different locations of the project) because sometimes no one is there to let you in. Here's how it works:</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>WhatsApp call</strong> with us to get to know each other</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Fill in our form</strong> (we'll send you the link after the call)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Join our welcome group</strong> and wait for someone to confirm they can show you around</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section warning">
+            <h2>🚨 Important Disclaimer</h2>
+            <p><strong>We cannot always host everyone</strong> and it definitely doesn't help if you just wait outside our address without following the process. This is actually a red flag for us! 🚩</p>
+            <p>We won't be able to take people who didn't read and understand this properly because:</p>
+            <ul>
+                <li>We could have problems with other guests and neighbors</li>
+                <li>We don't have enough volunteers to explain everything individually</li>
+                <li>Sometimes we're at full capacity (we're FREE in a very expensive city!)</li>
+            </ul>
+            <p style="margin-top: 15px;"><span class="highlight">Just ask and be patient!</span> 🙏</p>
+        </div>
+        
+        <div class="section info">
+            <h2>👋 Just want to visit?</h2>
+            <p><strong>You're VERY welcome to call and visit anytime!</strong> This is actually what our project is all about! 🎉</p>
+            
+            <p><strong>Our Vision:</strong> We created a space where socializing is the primary goal. No hidden commercial interests, no cult-like atmosphere - just people connecting with people in an open environment. 🫂</p>
+            
+            <p><strong>Especially for locals:</strong> If you're from Bern or the area and found us on Google Maps, we're SO excited you're here! This place is for everyone - locals, travelers, anyone who wants to connect with others. We welcome people of all ages and backgrounds in an open atmosphere where everyone brings their own unique flavor to the community. 🌍</p>
+            
+            <p>In a world full of social events with hidden commercial interests, we offer something different: <span class="highlight">a space purely dedicated to human connection</span>. Many places offer socializing as a secondary benefit - a language event, a gaming bar, a religious gathering - always with some other primary goal behind it.</p>
+            
+            <p>Here, everyone brings their own "flavor" and contributes something interesting. The free accommodation is just our hook to create a crowd where people want to socialize and <strong>"not feel like they're alone in this world and just enjoy the company of other people."</strong> ❤️</p>
+            
+            <p>Even if we're at full capacity for sleeping, we love having visitors! Maybe we can't offer a place to sleep that night, but you're always welcome to come hang out, meet people, and see if this community is a place for you. Just <span class="highlight">always keep a backup plan!</span> 🎒</p>
+        </div>
+        
+        <div class="section">
+            <h2>📝 For after your call with us</h2>
+            <p>Once you've had a call with us, remember to:</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Fill in our planning form (one per person)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Join the Welcome Center group ONLY after filling the form</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Message the group before coming to make sure someone will be there</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">Ask for the exact address on the day you're coming</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-buttons">
+            <a href="https://wa.me/41783166727?text=Hi!%20I%20found%20you%20on%20Google%20Maps%2C%20my%20name%20is%20_EnterNameHere_%20%2C%20let%27s%20chat!" class="btn btn-whatsapp">
+                💬 Start the conversation now!
+            </a>
+            <a href="https://stayinginbern.ch/faq" class="btn btn-website">
+                📚 Read our full FAQ
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>We prefer you ask questions and come anyway rather than not coming at all! 🤣❤️<br>
+            But it would help us a lot if you read this first 😊</p>
+            <p style="margin-top: 15px;"><strong>Looking forward to meeting you soon! 🤗</strong></p>
+        </div>
+    </div>
+</body>
+</html>

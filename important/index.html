@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Information</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f9ff;
+        }
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        h1 {
+            text-align: center;
+            color: #2c6cb8;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        .section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        .snoring { background-color: #f0f7ff; border-left: 5px solid #2c6cb8; }
+        .sick { background-color: #fff0f7; border-left: 5px solid #d81b60; }
+        .policy { background-color: #f3f0ff; border-left: 5px solid #673ab7; }
+        .longer { background-color: #e8f5e9; border-left: 5px solid #2e7d32; }
+        .exchange { background-color: #fff8e1; border-left: 5px solid #ff8f00; }
+        .important { background-color: #ffebee; border-left: 5px solid #c62828; }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .emoji {
+            font-size: 2.2rem;
+            margin-right: 0.75rem;
+        }
+        ul {
+            padding-left: 2.2rem;
+            margin-top: 0.5rem;
+        }
+        li {
+            margin-bottom: 0.8rem;
+        }
+        strong {
+            color: #222;
+            font-weight: 700;
+        }
+        .highlight {
+            background-color: #fff2cc;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #2c6cb8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .button:hover {
+            background-color: #1a5aa0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .button-icon {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        .positive-note {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #43a047;
+        }
+        .note-title {
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            .button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div style="margin-bottom: 20px;">
+        <a href="/" style="color: #2c6cb8; text-decoration: none; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(44, 108, 184, 0.1); border-radius: 20px; transition: all 0.3s ease;">
+            ← Back to Home
+        </a>
+    </div>
+    
+    <div class="container">
+        <h1>✨ Important Information for Your Stay ✨</h1>
+        
+        <div class="section policy">
+            <div class="section-title">
+                <span class="emoji">🕒</span> The 2–3 Day Policy
+            </div>
+            <ul>
+                <li>If you're unsure whether you're still welcome after 2 days, <strong>just come and ask</strong> — open communication is really appreciated.</li>
+                <li>It's always tough to ask someone to leave. Not because it's hard to find somewhere else to stay — there's actually a homeless shelter for 5 CHF a night, and we have a list of numbers you can call if that's not for you.</li>
+                <li>It's hard because people often <strong>really enjoy staying here</strong> and want to stay longer — and we love that! But we can't have everyone stay more than 2–3 days.</li>
+                <li>Living with strangers for longer than a few days can be emotionally draining. If we haven't really connected by then, it often starts feeling like we're just <strong>sleeping next to strangers</strong>, and that's not the atmosphere we aim for.</li>
+                <li>Please don't overstay — if you've had your 2–3 days and the connection hasn't grown, we kindly ask you to move on so we can avoid any awkward conversations.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Good to know:</div>
+                Those 2-3 days are an opportunity for amazing connections! Many guests have formed wonderful friendships that started in just 48 hours.
+            </div>
+        </div>
+        
+        <div class="section longer">
+            <div class="section-title">
+                <span class="emoji">🤝</span> Want to Stay Longer?
+            </div>
+            <ul>
+                <li>If you know from the start that you'd like to stay longer, try to <strong>be active and engaged</strong> from day one.</li>
+                <li>One of the best ways to do that is by <strong>helping with the project</strong>, just like someone probably helped you when you arrived — showing you around with a smile and a kind attitude.</li>
+                <li>If communication isn't your strength, that's okay! We also have a list of <strong>technical tasks</strong> anyone can pick from.</li>
+                <li>Rule of thumb: if you're staying more than 2–3 days, aim to do <strong>one task per day</strong>.</li>
+            </ul>
+            <div class="buttons">
+                <a href="https://github.com/chagai95/stayinginbern/issues" class="button" target="_blank">
+                    <span class="button-icon">📋</span> GitHub Task List
+                </a>
+                <a href="https://stayinginbern.ch/prepare" class="button" target="_blank">
+                    <span class="button-icon">🧳</span> Prepare Before Arriving
+                </a>
+            </div>
+            <div class="positive-note">
+                <div class="note-title">💯 Good to know:</div>
+                Contributing to the community has helped many guests extend their stay while having a great time! It's a win-win that creates a welcoming space for everyone.
+            </div>
+        </div>
+        
+        <div class="section exchange">
+            <div class="section-title">
+                <span class="emoji">💬</span> Fair Exchange & Compatibility
+            </div>
+            <ul>
+                <li>We <strong>never want anyone to feel like they're "working for us."</strong> If something feels off or unfair, please talk to us. We're open to discussing it.</li>
+                <li>In the past, some people misunderstood the idea and thought this was about labor — it's not. That's why we're writing it clearly here.</li>
+                <li>We don't <strong>need</strong> help. But if you genuinely enjoy helping, then we'll also enjoy your company more.</li>
+                <li>If you're doing something just to fulfill an obligation and not because you want to, we prefer that you don't.</li>
+                <li>And if it's just not a good fit — that's totally fine. Please don't stretch out a weird or uncomfortable situation. If it doesn't feel right, just move on after a couple of days.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Good to know:</div>
+                The best stays happen when everyone feels comfortable and happy! Honest communication creates a much better experience for everyone involved.
+            </div>
+        </div>
+        
+        <div class="section important">
+            <div class="section-title">
+                <span class="emoji">⭐</span> Most Important
+            </div>
+            <ul>
+                <li><strong>95% of the people who come through here have a fantastic time.</strong></li>
+                <li>This message is only for the rare cases when things don't work out — and in those situations, we need to be a bit more direct.</li>
+                <li>We're not compatible with everyone, and that's okay.</li>
+                <li>Communication is key. Sometimes language can be a challenge, but we've had many guests who didn't speak the same language and still had a lovely time — because of their <strong>attitude</strong>, friendliness, and willingness to engage.</li>
+                <li>So smile, enjoy the experience, be respectful, and try not to be a burden — and everything will flow beautifully.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Remember:</div>
+                Almost everyone has an amazing experience here! These guidelines just help make sure that continues to be true for you and everyone else. We're excited to welcome you!
+            </div>
+        </div>
+        
+        <div class="section snoring">
+            <div class="section-title">
+                <span class="emoji">🌙</span> Snoring
+            </div>
+            <ul>
+                <li>If you snore very loudly, it might wake you up during the night — and possibly others too.</li>
+                <li>If it becomes a problem and nothing helps, we may kindly ask you to leave the next day.</li>
+                <li>Please <strong>let us know in advance</strong> if you're aware you snore. This way, we can try to find a solution together.</li>
+                <li>If you don't let us know, it will cost a lot of energy to figure it out in the middle of the night, and we may not have the energy to try another night.</li>
+                <li>Many people are staying here. If one person prevents others from sleeping well, we have to prioritize the group's well-being. It's never easy, and we're truly sorry, but we may still have to ask you to leave.</li>
+                <li>Feel free to <strong>Google tips on how to reduce or prevent snoring</strong> — there are some good ones out there!</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Good to know:</div>
+                Many snoring issues can be resolved with simple solutions! Sleeping positions, nasal strips, or even staying hydrated can make a big difference.
+            </div>
+        </div>
+        
+        <div class="section sick">
+            <div class="section-title">
+                <span class="emoji">🤒</span> Feeling Sick?
+            </div>
+            <ul>
+                <li>If you know you're sick <strong>before arriving</strong>, please find a different place to stay.</li>
+                <li>We can help you look for options if needed — but we simply can't risk everyone else here getting sick.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Good to know:</div>
+                Your health is important to us! We're happy to help suggest local healthcare options if needed and look forward to hosting you when you're feeling better.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

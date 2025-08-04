@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorwey's Guest Management System</title>
+    <style>
+        /* General Body & Font Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Container for Centering Content */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Headers */
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 1em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-top: 1.5em;
+        }
+
+        /* Section Styling */
+        section {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* --- Tree Diagram Styles --- */
+        .tree {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto; /* For small screens */
+            padding: 20px 0;
+        }
+
+        .tree ul {
+            padding-left: 20px;
+            position: relative;
+            list-style-type: none;
+        }
+
+        /* The vertical line */
+        .tree ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #c8e4f8;
+        }
+
+        .tree li {
+            margin: 20px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        /* The horizontal line */
+        .tree li::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: #c8e4f8;
+            margin-top: -1px; /* Center it */
+        }
+        
+        .tree .node {
+            background-color: #ffffff;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-width: 200px;
+        }
+
+        .tree .node-title {
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .tree .node-desc {
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        /* Specific styling for decision points */
+        .tree .node.decision {
+            border-color: #f1c40f;
+            background-color: #fef9e7;
+        }
+
+        .tree .node.decision .node-title {
+            color: #d35400;
+        }
+
+        /* Specific styling for priority items */
+        .priority {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.8em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        /* --- End Tree Diagram Styles --- */
+
+
+        /* Template Card Styling */
+        .template-card {
+            border-left: 4px solid #3498db;
+            margin-bottom: 25px;
+            padding: 1px 0 1px 20px;
+        }
+
+        blockquote {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Button Styling */
+        .copy-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            section {
+                padding: 20px;
+            }
+            .tree {
+                justify-content: flex-start; /* Align tree to the left on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sorwey's Guest Management System</h1>
+
+        <section id="flowchart">
+            <h2>Process Flowchart</h2>
+            <div class="tree">
+                <ul>
+                    <li>
+                        <div class="node">
+                            <div class="node-title">Initial Contact</div>
+                            <div class="node-desc">Inquiry on Workaway / Worldpackers</div>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="node">
+                                    <div class="node-title">Bring to WhatsApp</div>
+                                    <div class="node-desc">Send Template 1 & 2</div>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="node decision">
+                                            <div class="node-title">1. Where did they find us?</div>
+                                            <div class="node-desc">Categorize the guest</div>
+                                        </div>
+                                        <ul>
+                                            <li><div class="node"><div class="node-title">Airbnb/Faith</div><div class="node-desc">Special Guest (Paying)</div></div></li>
+                                            <li><div class="node"><div class="node-title">Workaway/Hostel</div><div class="node-desc">Community Guest<span class="priority">Prioritize Long-Term</span></div></div></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="node decision">
+                                            <div class="node-title">2. Gather Details</div>
+                                            <div class="node-desc">How many? When? Price?<span class="priority">Prioritize High Payers</span></div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="node">
+                                            <div class="node-title">3. Keep Conversation Going</div>
+                                            <div class="node-desc">Ask questions, keep them engaged</div>
+                                        </div>
+                                        <ul>
+                                            <li>
+                                                <div class="node">
+                                                    <div class="node-title">Confirm a Phone Call</div>
+                                                    <div class="node-desc">Make it clear this guarantees the stay</div>
+                                                </div>
+                                                <ul>
+                                                    <li>
+                                                        <div class="node">
+                                                            <div class="node-title">Final Steps</div>
+                                                            <div class="node-desc">Send Template 4 with links, add to Welcome Centre</div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="templates">
+            <h2>Templates for Copy & Paste</h2>
+            <article class="template-card">
+                <h3>Template 1: First Message on Workaway/Worldpackers</h3>
+                <blockquote>Hi [Guest Name],<br><br>Thanks so much for reaching out! We're excited to hear you're interested in staying with us.<br><br>To make communication easier and faster, could you please contact us on WhatsApp at [Your Phone Number]? That way we can answer your questions more quickly and discuss the details of your potential stay.<br><br>Looking forward to hearing from you!<br><br>Best,<br>Sorwey</blockquote>
+                <button class="copy-btn">Copy Template 1</button>
+            </article>
+
+            <article class="template-card">
+                <h3>Template 2: Monthly WhatsApp Check-in</h3>
+                <blockquote>Hi [Guest Name],<br><br>Just following up on your inquiry from [Workaway/Worldpackers]. We wanted to check if you are still interested in a potential stay with us.<br><br>Let us know if you'd like to chat further!<br><br>Best,<br>Sorwey</blockquote>
+                <button class="copy-btn">Copy Template 2</button>
+            </article>
+
+            <article class="template-card">
+                <h3>Template 3: First WhatsApp Conversation</h3>
+                <blockquote>Welcome to our WhatsApp! To get started, could you please let us know:<br><br>1. How many people will be staying?<br>2. What are your preferred dates for arrival and departure?<br>3. Just so we know, how did you hear about us? (e.g., Workaway, Airbnb, friend, etc.)<br><br>This will help us check availability for you right away!</blockquote>
+                <button class="copy-btn">Copy Template 3</button>
+            </article>
+
+            <article class="template-card">
+                <h3>Template 4: Post-Call Confirmation & Links</h3>
+                <blockquote>It was great talking with you!<br><br>As discussed, here are the final steps to confirm your stay:<br><br>1. <strong>Please fill out our Guest Information Form:</strong> [Link to your Google Form or other form]<br>2. <strong>Join our Welcome Centre:</strong> Here is the link to our private WhatsApp group for confirmed guests. You'll find info about the apartment, local tips, and can coordinate with us and other guests: [Link to WhatsApp Welcome Centre Group]<br><br>Once you've joined the Welcome Centre, please post your confirmed day and estimated time of arrival so we can coordinate your check-in.<br><br>We look forward to hosting you!</blockquote>
+                <button class="copy-btn">Copy Template 4</button>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButtons = document.querySelectorAll('.copy-btn');
+
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const templateCard = this.closest('.template-card');
+                    const blockquote = templateCard.querySelector('blockquote');
+                    
+                    if (blockquote) {
+                        const textArea = document.createElement('textarea');
+                        textArea.innerHTML = blockquote.innerHTML.replace(/<br\s*\/?>/ig, '\n');
+                        const textToCopy = textArea.value;
+
+                        navigator.clipboard.writeText(textToCopy).then(() => {
+                            const originalText = this.textContent;
+                            this.textContent = 'Copied!';
+                            this.style.backgroundColor = '#2ecc71';
+
+                            setTimeout(() => {
+                                this.textContent = originalText;
+                                this.style.backgroundColor = '#3498db';
+                            }, 2000);
+                        }).catch(err => {
+                            console.error('Failed to copy text: ', err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

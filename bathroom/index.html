@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bathroom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav {
+            display: none;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .nav.active {
+            display: block;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 2rem 0;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .section-content {
+            padding: 0 1.5rem;
+        }
+
+        /* Interactive Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card.active .card-content {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            height: 20px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Quote Section */
+        .quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-element.sparkle {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 200px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav {
+                display: block !important;
+                width: auto;
+                margin-top: 0;
+            }
+            
+            .nav ul {
+                flex-direction: row;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .demo-button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+        }
+
+        .demo-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f8ff;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element sparkle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="floating-element sparkle" style="top: 20%; right: 15%; animation-delay: 2s;"></div>
+    <div class="floating-element sparkle" style="bottom: 30%; left: 20%; animation-delay: 4s;"></div>
+    <div class="floating-element sparkle" style="bottom: 10%; right: 10%; animation-delay: 1s;"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">✨ The Cleaning Project</div>
+                <button class="nav-toggle" onclick="toggleNav()">☰</button>
+                <nav class="nav" id="nav">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#guide">Guide</a></li>
+                        <li><a href="#project">The Project</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🧹 Bathroom</h1>
+            <a href="#guide" class="cta-button">Start Learning</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-content">
+                <h2>🏠 About The Project</h2>
+                
+                <div class="quote">
+                    The idea of the project is to have guests to make the project sustainable. And that's why we need a high standard for that. It can't be a mess. In that way, we can compensate for having people for free.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Guide Section -->
+    <section class="section" id="guide">
+        <div class="container">
+            <div class="section-content">
+                <h2>🎯 Interactive Cleaning Guide</h2>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-text" id="progressText">0% Complete</div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card" onclick="toggleCard(this, 0)">
+                        <h3>🧺 Step 1: Remove All Towels</h3>
+                        <div class="card-content">
+                            <p><strong>First things first:</strong> Get rid of all towels that shouldn't be there.</p>
+                            <ul>
+                                <li>Ask everyone whose towels they are</li>
+                                <li>Take pictures and put them in the group chat</li>
+                                <li>If it's wash day, just put dirty towels in the wash</li>
+                                <li>Return clean towels to their owners</li>
+                            </ul>
+                            <p><em>"You have to tell everybody that the towels are not supposed to be there."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 1)">
+                        <h3>📋 Step 2: Organize & Declutter</h3>
+                        <div class="card-content">
+                            <p><strong>The golden rule:</strong> See something you don't know who it belongs to?</p>
+                            <ul>
+                                <li>Ask everyone</li>
+                                <li>Take a picture</li>
+                                <li>Put it in the group</li>
+                                <li>Rinse, repeat</li>
+                            </ul>
+                            <p>This applies to toothbrushes, personal items, and anything that doesn't belong.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 2)">
+                        <h3>🧽 Step 3: Floor Cleaning</h3>
+                        <div class="card-content">
+                            <p><strong>Professional floor cleaning process:</strong></p>
+                            <ul>
+                                <li>Pick up all items from the floor</li>
+                                <li>Get the mop from storage</li>
+                                <li>Clean the mop if it's dirty</li>
+                                <li>Use soap and water to mop thoroughly</li>
+                                <li>Dry with a separate cloth after cleaning</li>
+                            </ul>
+                            <p><strong>Quality test:</strong> "That's how you know if something is really clean - you wouldn't put your hand on it if it wasn't clean."</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 3)">
+                        <h3>🚽 Step 4: Toilet Maintenance</h3>
+                        <div class="card-content">
+                            <p><strong>Essential toilet rules:</strong></p>
+                            <ul>
+                                <li>Always sit when using (no standing allowed)</li>
+                                <li>Clean around the toilet base after each use</li>
+                                <li>Check behind and around the toilet regularly</li>
+                                <li>Keep toilet paper stocked</li>
+                                <li>Clean any visible hair or debris immediately</li>
+                            </ul>
+                            <p><em>"It's not just when you're cleaning the bathroom. It's always. Every time you go in, even if you don't see it, just clean."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 4)">
+                        <h3>🗑️ Step 5: Trash Management</h3>
+                        <div class="card-content">
+                            <p><strong>Pro-active trash system:</strong></p>
+                            <ul>
+                                <li>Change trash even when it's only half full</li>
+                                <li>Better to have it empty than overfull</li>
+                                <li>Don't wait for someone else to change it</li>
+                                <li>Always have replacement bags ready</li>
+                            </ul>
+                            <p>"Don't say, oh, it's only half full - just always change it."</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 5)">
+                        <h3>✨ Step 6: Final Details</h3>
+                        <div class="card-content">
+                            <p><strong>Attention to detail matters:</strong></p>
+                            <ul>
+                                <li>Dust all surfaces thoroughly</li>
+                                <li>Clean the shower drain of any hair</li>
+                                <li>Organize shower curtains properly</li>
+                                <li>Make sure everything looks visually appealing</li>
+                                <li>Use cleaning products as needed</li>
+                            </ul>
+                            <p>Remember: We have paying guests, so the standard must be hotel-quality!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Test Your Knowledge</h3>
+                    <p>What should you do when you find items that don't belong to you?</p>
+                    <button class="demo-button" onclick="showResult('correct')">Take a picture and ask in the group</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Throw them away</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Leave them where they are</button>
+                    <div class="demo-result" id="demoResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="section" id="project">
+        <div class="container">
+            <div class="section-content">
+                <h2>🌟 Why This Matters</h2>
+                <p>This isn't just about cleaning - it's about creating a sustainable community model where:</p>
+                
+                <div class="cards-grid">
+                    <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3>💰 Financial Sustainability</h3>
+                        <p>High cleaning standards enable premium pricing for guest rooms, funding the community.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <h3>🤝 Community Responsibility</h3>
+                        <p>Everyone contributes to maintaining standards, creating shared ownership.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>✨ Excellence Culture</h3>
+                        <p>Attention to detail becomes a way of life, benefiting everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-content">
+                <h2>📞 Get Involved</h2>
+                <p style="text-align: center; font-size: 1.1rem;">Ready to join our community or book a stay?</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="cta-button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let completedSteps = 0;
+        const totalSteps = 6;
+
+        function toggleNav() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleCard(card, stepIndex) {
+            const isActive = card.classList.contains('active');
+            
+            // Close all cards first
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+                card.classList.add('active');
+                if (!card.dataset.completed) {
+                    card.dataset.completed = 'true';
+                    completedSteps++;
+                    updateProgress();
+                }
+            }
+        }
+
+        function updateProgress() {
+            const percentage = (completedSteps / totalSteps) * 100;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = Math.round(percentage) + '% Complete';
+            
+            if (percentage === 100) {
+                progressText.textContent = '🎉 All Steps Complete!';
+                progressText.style.color = '#4CAF50';
+            }
+        }
+
+        function showResult(type) {
+            const resultDiv = document.getElementById('demoResult');
+            resultDiv.style.display = 'block';
+            
+            if (type === 'correct') {
+                resultDiv.innerHTML = '✅ Correct! This is the recurring theme - take a picture, ask in the group, and identify owners before taking action.';
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.color = '#155724';
+            } else {
+                resultDiv.innerHTML = '❌ Not quite! Remember the golden rule: always check with everyone first by taking a picture and asking in the group.';
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some dynamic sparkle effects
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'floating-element sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 6000);
+        }
+
+        // Create sparkles periodically
+        setInterval(createSparkle, 3000);
+    </script>
+</body>
+</html>

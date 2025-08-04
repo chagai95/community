@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areas of Focus - Staying in Bern</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .task-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .task-description {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .task-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .task-link:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .minor-tasks {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .minor-tasks h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .minor-task-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .minor-task {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .minor-task h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .philosophy-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 50px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .philosophy-section h2 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        .philosophy-text {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .special-highlight {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .special-highlight h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 50px 0;
+            opacity: 0.9;
+        }
+        
+        .footer h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .footer p {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .header p {
+                font-size: 1.1em;
+            }
+            
+            .tasks-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .task-card, .minor-tasks, .philosophy-section {
+                padding: 25px;
+            }
+            
+            .philosophy-section h2 {
+                font-size: 2em;
+            }
+            
+            .minor-task-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .animate-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 0.6s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .task-card:nth-child(1) { animation-delay: 0.1s; }
+        .task-card:nth-child(2) { animation-delay: 0.2s; }
+        .task-card:nth-child(3) { animation-delay: 0.3s; }
+        .task-card:nth-child(4) { animation-delay: 0.4s; }
+        .task-card:nth-child(5) { animation-delay: 0.5s; }
+        .task-card:nth-child(6) { animation-delay: 0.6s; }
+        .task-card:nth-child(7) { animation-delay: 0.7s; }
+        .task-card:nth-child(8) { animation-delay: 0.8s; }
+        .task-card:nth-child(9) { animation-delay: 0.9s; }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Areas of Focus</h1>
+            <p>Choose your area of expertise and become the go-to person who knows how to maintain that space really well. You're not responsible for keeping it clean all the time, but you help everyone understand how to care for it together.</p>
+        </div>
+        
+        <div class="tasks-grid">
+            <div class="task-card animate-in" onclick="window.open('https://stayinginbern.ch/kitchen', '_blank')">
+                <div class="task-title">Kitchen</div>
+                <div class="task-description">
+                    The heart of our home where we cook, eat, and gather. Focus on keeping cooking spaces functional, organizing supplies, and maintaining cleanliness standards that work for everyone.
+                </div>
+                <a href="https://stayinginbern.ch/kitchen" class="task-link" target="_blank">Learn More</a>
+            </div>
+            
+            <div class="task-card animate-in" onclick="window.open('https://stayinginbern.ch/bathroom', '_blank')">
+                <div class="task-title">Bathroom</div>
+                <div class="task-description">
+                    Clean bathrooms make everyone happier. Focus on hygiene standards, organizing toiletries, and ensuring this shared space feels fresh and welcoming for all.
+                </div>
+                <a href="https://stayinginbern.ch/bathroom" class="task-link" target="_blank">Learn More</a>
+            </div>
+            
+            <div class="task-card animate-in" onclick="window.open('https://stayinginbern.ch/living-room', '_blank')">
+                <div class="task-title">Living Room</div>
+                <div class="task-description">
+                    Our main gathering space should be organized and comfortable. Focus on keeping common areas tidy, windows clean, and creating an inviting atmosphere for relaxation and socializing.
+                </div>
+                <a href="https://stayinginbern.ch/living-room" class="task-link" target="_blank">Learn More</a>
+            </div>
+            
+            <div class="task-card animate-in" onclick="window.open('https://stayinginbern.ch/entrance', '_blank')">
+                <div class="task-title">Entrance</div>
+                <div class="task-description">
+                    The first impression matters! Focus on keeping shoes organized, coats hung neatly, and ensuring this space looks welcoming. Make sure everything has its place and smells fresh.
+                </div>
+                <a href="https://stayinginbern.ch/entrance" class="task-link" target="_blank">Learn More</a>
+            </div>
+            
+            <div class="task-card animate-in" onclick="window.open('https://stayinginbern.ch/label-it-or-lose-it', '_blank')">
+                <div class="task-title">Label It or Lose It</div>
+                <div class="task-description">
+                    Help everyone keep track of their belongings! Focus on ensuring items throughout the house are properly labeled, and coordinate the "who does this belong to?" rounds to prevent lost items.
+                </div>
+                <a href="https://stayinginbern.ch/label-it-or-lose-it" class="task-link" target="_blank">Learn More</a>
+            </div>
+            
+            <div class="task-card animate-in">
+                <div class="task-title">Welcoming</div>
+                <div class="task-description">
+                    Be the person who introduces newcomers to our community! Focus on responding to group chat messages, teaching people how things work, and ensuring no one feels left out or confused.
+                </div>
+            </div>
+            
+            <div class="task-card animate-in">
+                <div class="task-title">Basement</div>
+                <div class="task-description">
+                    Our storage and utility space needs attention too! Focus on organization, cleanliness, proper labeling of bulk supplies, and maintaining good air quality in this important area.
+                </div>
+            </div>
+            
+            <div class="task-card animate-in">
+                <div class="task-title">Hospitality</div>
+                <div class="task-description">
+                    Manage our guests and the business side that helps finance our project. Focus on coordinating special guests, checking calendars, preparing spaces, and ensuring smooth operations.
+                </div>
+            </div>
+            
+            <div class="task-card animate-in">
+                <div class="task-title">Laundry</div>
+                <div class="task-description">
+                    Keep our clothes and linens fresh! Focus on coordinating laundry schedules across both apartments (Wednesday, Thursday, Friday), organizing supplies, and helping everyone understand the system.
+                </div>
+            </div>
+        </div>
+        
+        <div class="minor-tasks">
+            <h2>Minor Tasks & Special Projects</h2>
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 25px;">
+                These smaller tasks are perfect for people who want to contribute without taking on a major area of focus, or as additional responsibilities for those who want to do more.
+            </p>
+            
+            <div class="minor-task-list">
+                <div class="minor-task">
+                    <h3>Plants & Garden</h3>
+                    <p>Water plants, maintain our green spaces, and help create a natural, living environment.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Recycling & Trash</h3>
+                    <p>Coordinate recycling schedules, manage waste disposal, and keep our environmental impact low.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Neighborly Relations</h3>
+                    <p>Maintain good relationships with neighbors, clean shared outdoor spaces, and represent our community well.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Communication & Outreach</h3>
+                    <p>Reach out to potential long-term residents, explain our project, and help grow our community thoughtfully.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Website & IT</h3>
+                    <p>Improve our online presence, update content, create helpful videos, and enhance our digital resources.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Social Media & PR</h3>
+                    <p>Share our story on Instagram, connect with local groups, and help others discover what we're building here.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>Local Community Events</h3>
+                    <p>Organize language exchanges, plan social events, and help create a bridge between travelers and locals.</p>
+                </div>
+                
+                <div class="minor-task">
+                    <h3>One-Time Projects</h3>
+                    <p>Take on special tasks as they come up - repairs, improvements, seasonal projects, and creative initiatives.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="philosophy-section">
+            <h2>Why This System Works</h2>
+            <div class="philosophy-text">
+                <p>
+                    When everyone becomes an "expert" in one area, we create a community where no space gets neglected and everyone contributes meaningfully. You're not doing everything alone - you're the person who notices when your area needs attention and asks others to help.
+                </p>
+                
+                <div class="special-highlight">
+                    <h3>The Goal</h3>
+                    <p>Everyone has focus without feeling overwhelmed. When we all take ownership of different spaces, we build trust, prevent bernout, and create a home where everyone feels valued and heard.</p>
+                </div>
+                
+                <p>
+                    This isn't about perfect cleanliness or rigid rules. It's about creating a system where everyone knows how to contribute, where no one person carries all the responsibility, and where we can ask for help when we need it.
+                </p>
+                
+                <p style="margin-top: 30px; font-weight: 500; font-size: 1.3em;">
+                    Pick an area that interests you. Learn it well. Share the knowledge. Ask for help when you need it.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h2>Building Community Together</h2>
+            <p>
+                This system helps us create a space where everyone feels seen, heard, and valued. When we each take care of one area well, we build something bigger than any of us could manage alone.
+            </p>
+            <p style="margin-top: 30px; font-size: 1.2em;">
+                <strong>Welcome to your area of focus!</strong>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Add smooth scrolling and entrance animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.animate-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Add click handlers for task cards
+            const taskCards = document.querySelectorAll('.task-card');
+            taskCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'A') {
+                        const link = this.querySelector('.task-link');
+                        if (link && link.href !== '#') {
+                            window.open(link.href, '_blank');
+                        }
+                    }
+                });
+                
+                // Add hover effect
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+        
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

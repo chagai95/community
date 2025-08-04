@@ -1,0 +1,106 @@
+<!-- 
+    I could just relink to downloading the pdf on 
+    the phone because google docs does not always work.
+    if I do so I could rename the file (prefereably in js) 
+    to have a hash or something inside so it overrides any 
+    other older CVs or if they already downloaded a file called
+    cv.pdf, the best solution would be to somehow catch the error
+    of it not loading and instead of showing an empty page just show
+    two buttons - one download button and one refresh button.
+    Or maybe to fix it from not loading I just need to 
+    refresh the iframe itslef after a few seconds of waiting for 
+    it to download?
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Awareness document for staying in Bern</title>
+        <meta name="description" content="Awareness document for staying in Bern">
+        <meta property="og:title" content="Awareness document for staying in Bern" />
+        <meta property="og:description" content="Awareness document for staying in Bern">
+        <link rel="icon" href="https://chagai.website/cv/cv_preview.png" type="image/gif" sizes="16x16">
+        <meta property="og:image" content="https://chagai.website/cv/cv_preview.png" />
+        <meta property="og:url" content="https://stayinginbern/awareness/" />
+        <meta property="og:image:width" content="450" />
+        <meta property="og:image:height" content="298" />
+        <link href='https://fonts.googleapis.com/css?family=Lato:400,700' rel='stylesheet' type='text/css'>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: 'Lato', sans-serif;
+            }
+            
+            .back-to-home {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                background: rgba(255, 255, 255, 0.9);
+                color: #667eea;
+                text-decoration: none;
+                padding: 10px 15px;
+                border-radius: 25px;
+                font-weight: bold;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                backdrop-filter: blur(10px);
+                transition: all 0.3s ease;
+                z-index: 1000;
+            }
+
+            .back-to-home:hover {
+                background: rgba(255, 255, 255, 1);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            }
+        </style>
+    </head>
+    <body>
+        <a href="/" class="back-to-home">← Back to Home</a>
+        <div id="divForEmbedded">
+            <embed src="document.pdf" width="100%" height="100%" />
+        </div>
+        <div id="content" style="display:none">
+            <iframe id="iframe" width="100%" height="100%" src="https://docs.google.com/gview?url=https://stayinginbern.ch/awareness/document.pdf&embedded=true" frameborder="0"></iframe>
+        </div>
+    </body>
+    <script>
+        const isMobile = navigator.userAgentData.mobile;
+        console.log("isMobile: " + isMobile)
+        if (isMobile) {
+            document.getElementById("divForEmbedded").style.display = "none";
+            document.getElementById("content").style.display = "block";
+        } else {
+            // comment out to test, current state - the reloading 
+            // sometimes causes the screen to go white even though it was 
+            // working before...
+            // document.getElementById("divForEmbedded").style.display = "none";
+            // document.getElementById("content").style.display = "block";
+            // const content = document.getElementById("content").innerHTML;
+            // setTimeout(function(){
+            //     document.getElementById("content").innerHTML = content;
+            //     console.log("reloading div")
+            //     setTimeout(function(){
+            //         document.getElementById("content").innerHTML = content;
+            //         console.log("reloading div second time")
+            //     }, 500);
+            //     setTimeout(function(){
+            //         document.getElementById("content").innerHTML = content;
+            //         console.log("reloading div third time")
+            //     }, 1000);
+            // }, 4000);
+
+        }
+    </script>
+    <style type="text/css">
+                body, html
+                {
+                    margin: 0; padding: 0; height: 100%; overflow: hidden;
+                }
+
+                #content, #divForEmbedded
+                {
+                    position:absolute; left: 0; right: 0; bottom: 0; top: 0px; 
+                }
+    </style>
+
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations Importantes pour Votre Séjour</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f9ff;
+        }
+
+        .language-dropdown {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .lang-dropdown-btn {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-dropdown-btn:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .lang-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            padding: 12px 0;
+            min-width: 280px;
+            z-index: 1000;
+            margin-top: 8px;
+        }
+
+        .lang-dropdown-content.show {
+            display: block;
+        }
+
+        .lang-warning {
+            padding: 12px 16px;
+            background: rgba(255, 193, 7, 0.1);
+            color: #856404;
+            font-size: 0.8rem;
+            margin: 0 8px 8px 8px;
+            border-radius: 8px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            font-size: 0.85rem;
+        }
+
+        .lang-option:hover {
+            background: rgba(102, 126, 234, 0.1);
+            text-decoration: none;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        h1 {
+            text-align: center;
+            color: #2c6cb8;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        .section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        .snoring { background-color: #f0f7ff; border-left: 5px solid #2c6cb8; }
+        .sick { background-color: #fff0f7; border-left: 5px solid #d81b60; }
+        .policy { background-color: #f3f0ff; border-left: 5px solid #673ab7; }
+        .longer { background-color: #e8f5e9; border-left: 5px solid #2e7d32; }
+        .exchange { background-color: #fff8e1; border-left: 5px solid #ff8f00; }
+        .important { background-color: #ffebee; border-left: 5px solid #c62828; }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .emoji {
+            font-size: 2.2rem;
+            margin-right: 0.75rem;
+        }
+        ul {
+            padding-left: 2.2rem;
+            margin-top: 0.5rem;
+        }
+        li {
+            margin-bottom: 0.8rem;
+        }
+        strong {
+            color: #222;
+            font-weight: 700;
+        }
+        .highlight {
+            background-color: #fff2cc;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #2c6cb8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .button:hover {
+            background-color: #1a5aa0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .button-icon {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        .positive-note {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #43a047;
+        }
+        .note-title {
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            .button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-dropdown">
+        <button class="lang-dropdown-btn" onclick="toggleLanguageDropdown()">
+            🌍 Langue ▼
+        </button>
+        <div class="lang-dropdown-content" id="languageDropdown">
+            <div class="lang-warning">
+                ⚠️ La plupart des informations sont disponibles en anglais. Les autres langues peuvent avoir un contenu limité.
+            </div>
+            <a href="/" class="lang-option">🇬🇧 English (Complet)</a>
+            <a href="/spanish.html" class="lang-option">🇪🇸 Español</a>
+            <a href="/german.html" class="lang-option">🇩🇪 Deutsch</a>
+            <a href="/czech.html" class="lang-option">🇨🇿 Čeština</a>
+            <a href="/fr/important/" class="lang-option">🇫🇷 Français (Actuel)</a>
+            <a href="/hi/important/" class="lang-option">🇮🇳 हिंदी (Info importante)</a>
+            <a href="/ta/important/" class="lang-option">🇱🇰 தமிழ் (Info importante)</a>
+            <a href="/new/ja/" class="lang-option">🇯🇵 日本語 (Nouvelle page)</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>✨ Informations Importantes pour Votre Séjour ✨</h1>
+        
+        <div class="section snoring">
+            <div class="section-title">
+                <span class="emoji">🌙</span> Ronflements
+            </div>
+            <ul>
+                <li>Si vous ronflez très fort, cela pourrait vous réveiller pendant la nuit — et possiblement d'autres personnes aussi.</li>
+                <li>Si cela devient un problème et que rien n'aide, nous pourrions vous demander gentiment de partir le jour suivant.</li>
+                <li>Veuillez <strong>nous informer à l'avance</strong> si vous savez que vous ronflez. Ainsi, nous pourrons essayer de trouver une solution ensemble.</li>
+                <li>Si vous ne nous prévenez pas, cela coûtera beaucoup d'énergie pour le découvrir au milieu de la nuit, et nous n'aurons peut-être pas l'énergie pour essayer une autre nuit.</li>
+                <li>Beaucoup de personnes séjournent ici. Si une personne empêche les autres de bien dormir, nous devons privilégier le bien-être du groupe. Ce n'est jamais facile, et nous en sommes vraiment désolés, mais nous devrons peut-être quand même vous demander de partir.</li>
+                <li>N'hésitez pas à <strong>rechercher sur Google des conseils pour réduire ou prévenir les ronflements</strong> — il y en a de bons !</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Bon à savoir :</div>
+                De nombreux problèmes de ronflements peuvent être résolus avec des solutions simples ! Les positions de sommeil, les bandelettes nasales ou même le fait de rester hydraté peuvent faire une grande différence.
+            </div>
+        </div>
+        
+        <div class="section sick">
+            <div class="section-title">
+                <span class="emoji">🤒</span> Vous vous sentez malade ?
+            </div>
+            <ul>
+                <li>Si vous savez que vous êtes malade <strong>avant d'arriver</strong>, veuillez trouver un autre endroit où séjourner.</li>
+                <li>Nous pouvons vous aider à chercher des options si nécessaire — mais nous ne pouvons tout simplement pas risquer que tout le monde ici tombe malade.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Bon à savoir :</div>
+                Votre santé est importante pour nous ! Nous sommes heureux de vous aider à suggérer des options de soins de santé locales si nécessaire et nous nous réjouissons de vous accueillir lorsque vous vous sentirez mieux.
+            </div>
+        </div>
+        
+        <div class="section policy">
+            <div class="section-title">
+                <span class="emoji">🕒</span> La Politique des 2-3 Jours
+            </div>
+            <ul>
+                <li>Si vous n'êtes pas sûr d'être encore le bienvenu après 2 jours, <strong>venez simplement demander</strong> — une communication ouverte est vraiment appréciée.</li>
+                <li>C'est toujours difficile de demander à quelqu'un de partir. Pas parce qu'il est difficile de trouver un autre endroit où séjourner — il y a en fait un refuge pour sans-abri à 5 CHF la nuit, et nous avons une liste de numéros que vous pouvez appeler si cela ne vous convient pas.</li>
+                <li>C'est difficile parce que les gens <strong>aiment vraiment séjourner ici</strong> et veulent rester plus longtemps — et nous adorons ça ! Mais nous ne pouvons pas permettre à tout le monde de rester plus de 2-3 jours.</li>
+                <li>Vivre avec des étrangers pendant plus de quelques jours peut être émotionnellement épuisant. Si nous n'avons pas vraiment créé de lien d'ici là, cela commence souvent à donner l'impression que nous <strong>dormons simplement à côté d'étrangers</strong>, et ce n'est pas l'atmosphère que nous visons.</li>
+                <li>Veuillez ne pas prolonger votre séjour — si vous avez eu vos 2-3 jours et que la connexion n'a pas grandi, nous vous demandons gentiment de continuer votre chemin afin que nous puissions éviter toute conversation embarrassante.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Bon à savoir :</div>
+                Ces 2-3 jours sont une opportunité pour des connexions incroyables ! De nombreux invités ont formé des amitiés merveilleuses qui ont commencé en seulement 48 heures.
+            </div>
+        </div>
+        
+        <div class="section longer">
+            <div class="section-title">
+                <span class="emoji">🤝</span> Vous voulez rester plus longtemps ?
+            </div>
+            <ul>
+                <li>Si vous savez dès le début que vous aimeriez rester plus longtemps, essayez d'<strong>être actif et engagé</strong> dès le premier jour.</li>
+                <li>L'une des meilleures façons de le faire est d'<strong>aider avec le projet</strong>, tout comme quelqu'un vous a probablement aidé lorsque vous êtes arrivé — en vous montrant les lieux avec un sourire et une attitude bienveillante.</li>
+                <li>Si la communication n'est pas votre point fort, ce n'est pas grave ! Nous avons également une liste de <strong>tâches techniques</strong> que n'importe qui peut choisir.</li>
+                <li>Règle générale : si vous restez plus de 2-3 jours, essayez de faire <strong>une tâche par jour</strong>.</li>
+            </ul>
+            <div class="buttons">
+                <a href="https://github.com/chagai95/stayinginbern/issues" class="button" target="_blank">
+                    <span class="button-icon">📋</span> Liste des Tâches GitHub
+                </a>
+                <a href="https://stayinginbern.ch/prepare" class="button" target="_blank">
+                    <span class="button-icon">🧳</span> Préparez-vous Avant d'Arriver
+                </a>
+            </div>
+            <div class="positive-note">
+                <div class="note-title">💯 Bon à savoir :</div>
+                Contribuer à la communauté a aidé de nombreux invités à prolonger leur séjour tout en passant un excellent moment ! C'est une situation gagnant-gagnant qui crée un espace accueillant pour tous.
+            </div>
+        </div>
+        
+        <div class="section exchange">
+            <div class="section-title">
+                <span class="emoji">💬</span> Échange Équitable & Compatibilité
+            </div>
+            <ul>
+                <li>Nous <strong>ne voulons jamais que quelqu'un se sente comme s'il "travaillait pour nous".</strong> Si quelque chose semble incorrect ou injuste, veuillez nous en parler. Nous sommes ouverts à la discussion.</li>
+                <li>Dans le passé, certaines personnes ont mal compris l'idée et ont pensé qu'il s'agissait de travail — ce n'est pas le cas. C'est pourquoi nous l'écrivons clairement ici.</li>
+                <li>Nous n'avons <strong>pas besoin</strong> d'aide. Mais si vous aimez vraiment aider, alors nous apprécierons aussi davantage votre compagnie.</li>
+                <li>Si vous faites quelque chose uniquement pour remplir une obligation et non parce que vous le voulez, nous préférons que vous ne le fassiez pas.</li>
+                <li>Et si ce n'est tout simplement pas une bonne correspondance — c'est tout à fait normal. Veuillez ne pas prolonger une situation étrange ou inconfortable. Si cela ne semble pas correct, passez simplement à autre chose après quelques jours.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Bon à savoir :</div>
+                Les meilleurs séjours se produisent lorsque tout le monde se sent à l'aise et heureux ! Une communication honnête crée une bien meilleure expérience pour toutes les personnes impliquées.
+            </div>
+        </div>
+        
+        <div class="section important">
+            <div class="section-title">
+                <span class="emoji">⭐</span> Le Plus Important
+            </div>
+            <ul>
+                <li><strong>95% des personnes qui passent par ici passent un moment fantastique.</strong></li>
+                <li>Ce message est uniquement pour les rares cas où les choses ne fonctionnent pas — et dans ces situations, nous devons être un peu plus directs.</li>
+                <li>Nous ne sommes pas compatibles avec tout le monde, et c'est normal.</li>
+                <li>La communication est essentielle. Parfois, la langue peut être un défi, mais nous avons eu de nombreux invités qui ne parlaient pas la même langue et ont quand même passé un moment agréable — grâce à leur <strong>attitude</strong>, leur amabilité et leur volonté de s'impliquer.</li>
+                <li>Alors souriez, profitez de l'expérience, soyez respectueux et essayez de ne pas être un fardeau — et tout se déroulera merveilleusement.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Souvenez-vous :</div>
+                Presque tout le monde vit une expérience incroyable ici ! Ces directives aident simplement à garantir que cela continue d'être vrai pour vous et pour tous les autres. Nous sommes impatients de vous accueillir !
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language dropdown toggle
+        function toggleLanguageDropdown() {
+            var dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function(event) {
+            var dropdown = document.getElementById('languageDropdown');
+            var button = document.querySelector('.lang-dropdown-btn');
+            
+            if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
