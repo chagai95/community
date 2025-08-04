@@ -94,6 +94,27 @@
             transform: translateY(-2px);
         }
 
+        /* Back to Home Link */
+        .back-home {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: white;
+        }
+
         /* Hero Section */
         .hero {
             padding: 3rem 0;
@@ -435,6 +456,13 @@
         </div>
     </header>
 
+    <!-- Back to Home -->
+    <div class="container">
+        <a href="/" class="back-home">
+            🏠 Back to Home
+        </a>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
@@ -461,8 +489,7 @@
         <div class="container">
             <h2 style="color: white; margin-bottom: 1rem;">📹 Video Tutorial</h2>
             <p style="color: white; margin-bottom: 2rem;">Watch the original video with subtitles in multiple languages</p>
-            <a href="#" class="video-button">🎬 Watch on YouTube</a>
-            <a href="#" class="video-button">🎭 Watch with Subtitles</a>
+            <a href="https://www.youtube.com/watch?v=-3REDnNrcQE" class="video-button" target="_blank">� Watch on YouTube</a>
         </div>
     </section>
 
