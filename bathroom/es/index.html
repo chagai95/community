@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baño - Guía de Limpieza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav {
+            display: none;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .nav.active {
+            display: block;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Back to Home */
+        .back-home {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 2rem 0;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .section-content {
+            padding: 0 1.5rem;
+        }
+
+        /* Interactive Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card.active .card-content {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            height: 20px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Quote Section */
+        .quote {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-element.sparkle {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 200px;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav {
+                display: block !important;
+                width: auto;
+                margin-top: 0;
+            }
+            
+            .nav ul {
+                flex-direction: row;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .demo-button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+        }
+
+        .demo-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f8ff;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element sparkle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="floating-element sparkle" style="top: 20%; right: 15%; animation-delay: 2s;"></div>
+    <div class="floating-element sparkle" style="bottom: 30%; left: 20%; animation-delay: 4s;"></div>
+    <div class="floating-element sparkle" style="bottom: 10%; right: 10%; animation-delay: 1s;"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">✨ Proyecto de Limpieza</div>
+                <button class="nav-toggle" onclick="toggleNav()">☰</button>
+                <nav class="nav" id="nav">
+                    <ul>
+                        <li><a href="#about">Acerca de</a></li>
+                        <li><a href="#guide">Guía</a></li>
+                        <li><a href="#project">El Proyecto</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Back to Home -->
+    <div class="container">
+        <a href="/" class="back-home">
+            🏠 Volver al Inicio
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🧹 Baño</h1>
+            <p>Guía completa de limpieza del baño</p>
+            <a href="#guide" class="cta-button">Comenzar a Aprender</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-content">
+                <h2>🏠 Acerca del Proyecto</h2>
+                
+                <div class="quote">
+                    La idea del proyecto es que los huéspedes hagan el proyecto sostenible. Y por eso necesitamos un alto estándar para eso. No puede ser un desastre. De esa manera, podemos compensar por tener gente gratis.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Guide Section -->
+    <section class="section" id="guide">
+        <div class="container">
+            <div class="section-content">
+                <h2>🎯 Guía Interactiva de Limpieza</h2>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-text" id="progressText">0% Completado</div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card" onclick="toggleCard(this, 0)">
+                        <h3>🧺 Paso 1: Quitar Todas las Toallas</h3>
+                        <div class="card-content">
+                            <p><strong>Primero lo primero:</strong> Deshacerse de todas las toallas que no deberían estar ahí.</p>
+                            <ul>
+                                <li>Las toallas no deben dejarse en el baño para secar</li>
+                                <li>Cada persona debe llevar su toalla a su habitación</li>
+                                <li>Esto mantiene el baño despejado y limpio</li>
+                            </ul>
+                            <p><em>"Tienes que decirle a todos que las toallas no se supone que estén ahí."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 1)">
+                        <h3>📋 Paso 2: Organizar y Despejar</h3>
+                        <div class="card-content">
+                            <p><strong>La regla de oro:</strong> ¿Ves algo que no sabes de quién es?</p>
+                            <ul>
+                                <li>Toma una foto del objeto</li>
+                                <li>Pregunta en el grupo de WhatsApp</li>
+                                <li>Espera la respuesta antes de tirar nada</li>
+                                <li>Da tiempo a la gente para reclamar sus cosas</li>
+                            </ul>
+                            <p>Esto se aplica a cepillos de dientes, artículos personales y cualquier cosa que no pertenezca.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 2)">
+                        <h3>🧽 Paso 3: Limpieza del Suelo</h3>
+                        <div class="card-content">
+                            <p><strong>Proceso profesional de limpieza del suelo:</strong></p>
+                            <ul>
+                                <li>Primero barre todo el cabello y la suciedad</li>
+                                <li>Usa la fregona con producto de limpieza</li>
+                                <li>Presta especial atención a las esquinas</li>
+                                <li>Asegúrate de que todo esté bien seco</li>
+                                <li>Revisa detrás del inodoro</li>
+                            </ul>
+                            <p><strong>Prueba de calidad:</strong> "Así es como sabes si algo está realmente limpio - no pondrías tu mano encima si no estuviera limpio."</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 3)">
+                        <h3>🚽 Paso 4: Mantenimiento del Inodoro</h3>
+                        <div class="card-content">
+                            <p><strong>Reglas esenciales del inodoro:</strong></p>
+                            <ul>
+                                <li>Revisa detrás y alrededor del inodoro regularmente</li>
+                                <li>Mantén el papel higiénico abastecido</li>
+                                <li>Limpia inmediatamente cualquier cabello o suciedad visible</li>
+                                <li>Desinfecta el asiento y la manija regularmente</li>
+                            </ul>
+                            <p><em>"No es solo cuando estás limpiando el baño. Es siempre. Cada vez que entres, aunque no veas nada, simplemente limpia."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 4)">
+                        <h3>🗑️ Paso 5: Manejo de la Basura</h3>
+                        <div class="card-content">
+                            <p><strong>Sistema proactivo de basura:</strong></p>
+                            <ul>
+                                <li>Cambia la basura incluso cuando esté solo medio llena</li>
+                                <li>Es mejor tenerla vacía que demasiado llena</li>
+                                <li>No esperes a que alguien más la cambie</li>
+                                <li>Siempre ten bolsas de repuesto listas</li>
+                            </ul>
+                            <p>"No digas, oh, está solo medio llena - simplemente siempre cámbiala."</p>
+                        </div>
+                    </div>
+
+                    <div class="card" onclick="toggleCard(this, 5)">
+                        <h3>✨ Paso 6: Detalles Finales</h3>
+                        <div class="card-content">
+                            <p><strong>La atención al detalle importa:</strong></p>
+                            <ul>
+                                <li>Quita el polvo de todas las superficies completamente</li>
+                                <li>Limpia el desagüe de la ducha de cualquier cabello</li>
+                                <li>Organiza las cortinas de ducha correctamente</li>
+                                <li>Asegúrate de que todo se vea visualmente atractivo</li>
+                                <li>Usa productos de limpieza según sea necesario</li>
+                                <li>Limpia el espejo y los grifos hasta que brillen</li>
+                            </ul>
+                            <p>¡Recuerda: Tenemos huéspedes que pagan, así que el estándar debe ser de calidad hotelera!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Pon a Prueba tu Conocimiento</h3>
+                    <p>¿Qué debes hacer cuando encuentres artículos que no te pertenecen?</p>
+                    <button class="demo-button" onclick="showResult('correct')">Tomar una foto y preguntar en el grupo</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Tirarlos a la basura</button>
+                    <button class="demo-button" onclick="showResult('wrong')">Dejarlos donde están</button>
+                    <div class="demo-result" id="demoResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="section" id="project">
+        <div class="container">
+            <div class="section-content">
+                <h2>🌟 Por Qué Esto Importa</h2>
+                <p>Esto no es solo sobre limpiar - es sobre crear un modelo de comunidad sostenible donde:</p>
+                
+                <div class="cards-grid">
+                    <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3>💰 Sostenibilidad Financiera</h3>
+                        <p>Los altos estándares de limpieza permiten precios premium para habitaciones de huéspedes, financiando la comunidad.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <h3>🤝 Responsabilidad Comunitaria</h3>
+                        <p>Todos contribuyen a mantener los estándares, creando propiedad compartida.</p>
+                    </div>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>✨ Cultura de Excelencia</h3>
+                        <p>La atención al detalle se convierte en una forma de vida, beneficiando a todos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-content">
+                <h2>📞 Participa</h2>
+                <p style="text-align: center; font-size: 1.1rem;">¿Listo para unirte a nuestra comunidad o reservar una estadía?</p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/" class="cta-button">Contáctanos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let completedSteps = 0;
+        const totalSteps = 6;
+
+        function toggleNav() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        function toggleCard(card, stepIndex) {
+            const isActive = card.classList.contains('active');
+            
+            // Close all cards first
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            
+            if (!isActive) {
+                card.classList.add('active');
+                if (!card.dataset.completed) {
+                    card.dataset.completed = 'true';
+                    completedSteps++;
+                    updateProgress();
+                }
+            }
+        }
+
+        function updateProgress() {
+            const percentage = (completedSteps / totalSteps) * 100;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = Math.round(percentage) + '% Completado';
+            
+            if (percentage === 100) {
+                progressText.textContent = '🎉 ¡Todos los Pasos Completados!';
+                progressText.style.color = '#4CAF50';
+            }
+        }
+
+        function showResult(type) {
+            const resultDiv = document.getElementById('demoResult');
+            resultDiv.style.display = 'block';
+            
+            if (type === 'correct') {
+                resultDiv.innerHTML = '✅ ¡Correcto! Este es el tema recurrente - toma una foto, pregunta en el grupo e identifica a los propietarios antes de tomar acción.';
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.color = '#155724';
+            } else {
+                resultDiv.innerHTML = '❌ ¡No exactamente! Recuerda la regla de oro: siempre consulta con todos primero tomando una foto y preguntando en el grupo.';
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some dynamic sparkle effects
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'floating-element sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 6000);
+        }
+
+        // Create sparkles periodically
+        setInterval(createSparkle, 3000);
+    </script>
+</body>
+</html>

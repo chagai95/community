@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .back-to-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-home:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .washing-machine {
+            width: 80px;
+            height: 80px;
+            background: #4A90E2;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: spin 10s linear infinite;
+        }
+
+        .washing-machine::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid #667eea;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-left: 5px solid #fff;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 0.9em;
+        }
+
+        .step.active .step-number {
+            background: white;
+            color: #667eea;
+        }
+
+        .step-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step-content {
+            line-height: 1.6;
+            display: none;
+        }
+
+        .step.active .step-content {
+            display: block;
+        }
+
+        .warning {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .tip {
+            background: #4ecdc4;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .completion {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .completion.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .red-light {
+            width: 12px;
+            height: 12px;
+            background: #ff4444;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .video-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .video-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(238, 90, 36, 0.4);
+        }
+
+        .subtitle-note {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .step {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-to-home">← Back to Home</a>
+    <div class="container">
+        <div class="header">
+            <div class="washing-machine"></div>
+            <h1>🧺 Laundry Guide</h1>
+            <p>Step-by-step washing instructions</p>
+            
+            <div class="video-section">
+                <button class="video-btn" onclick="openVideo()">
+                    <span class="emoji">🎥</span>
+                    Watch Video Tutorial
+                </button>
+                <p class="subtitle-note">💡 Don't forget to enable subtitles in your language!</p>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="warning">
+            ⚠️ Ask permission before using the washing machine!
+        </div>
+
+        <div class="step active" data-step="1">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                <span class="emoji">🔴</span>Check the Red Light
+            </div>
+            <div class="step-content">
+                <div class="red-light"></div>
+                When the red light is blinking, the machine is ready to start. If it's solid red, it's already running.
+            </div>
+        </div>
+
+        <div class="step" data-step="2">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                <span class="emoji">⚙️</span>Set to 45 Minutes
+            </div>
+            <div class="step-content">
+                Click the timer button twice until it shows "45", then click start once. The light should stop blinking and stay solid red.
+            </div>
+        </div>
+
+        <div class="step" data-step="3">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                <span class="emoji">💧</span>Add Detergent
+            </div>
+            <div class="step-content">
+                Put fabric softener in the flowers compartment. Put regular detergent in the left compartment (where you see two lines).
+            </div>
+        </div>
+
+        <div class="step" data-step="4">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                <span class="emoji">⏰</span>Set Dryer to 55
+            </div>
+            <div class="step-content">
+                For the dryer, set it to "extra short" and adjust until it shows 55. Press play and watch the number go down (55→54→53...).
+            </div>
+        </div>
+
+        <div class="step" data-step="5">
+            <div class="step-title">
+                <span class="step-number">5</span>
+                <span class="emoji">🧽</span>If It Doesn't Work
+            </div>
+            <div class="step-content">
+                If the machine isn't working, clean the inside thoroughly with your hands. Make sure it's as clean as possible.
+            </div>
+        </div>
+
+        <div class="step" data-step="6">
+            <div class="step-title">
+                <span class="step-number">6</span>
+                <span class="emoji">💨</span>Extra Spin Cycle
+            </div>
+            <div class="step-content">
+                If clothes are too wet, use the last setting on the left (Schleuder) for 16 minutes to remove excess water.
+            </div>
+        </div>
+
+        <div class="step" data-step="7">
+            <div class="step-title">
+                <span class="step-number">7</span>
+                <span class="emoji">🏠</span>Drying Location
+            </div>
+            <div class="step-content">
+                <strong>DO NOT</strong> hang clothes in the laundry room. Use the basement or upstairs room only.
+            </div>
+        </div>
+
+        <div class="step" data-step="8">
+            <div class="step-title">
+                <span class="step-number">8</span>
+                <span class="emoji">🔐</span>Basement Access
+            </div>
+            <div class="step-content">
+                Ask for the key, replace the yellow neighbor's key with ours, and remember to close the basement door when done.
+            </div>
+        </div>
+
+        <div class="tip">
+            💡 <strong>Pro Tip:</strong> Run the dryer twice for better results, but don't overdo it - just hang clothes upstairs for 1-2 hours if slightly damp.
+        </div>
+
+        <button class="next-btn" onclick="nextStep()">Next Step</button>
+
+        <div class="completion" id="completion">
+            <h2>🎉 Congratulations!</h2>
+            <p>You've completed the laundry guide. Remember to be respectful and ask permission before using the machines!</p>
+            <button class="next-btn" onclick="resetGuide()">Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 8;
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                // Hide current step
+                document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                
+                // Show next step
+                currentStep++;
+                document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                
+                updateProgress();
+                
+                // Show completion when finished
+                if (currentStep === totalSteps) {
+                    setTimeout(() => {
+                        document.getElementById('completion').classList.add('show');
+                        document.querySelector('.next-btn').style.display = 'none';
+                    }, 500);
+                }
+            }
+        }
+
+        function resetGuide() {
+            currentStep = 1;
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.querySelector('[data-step="1"]').classList.add('active');
+            document.getElementById('completion').classList.remove('show');
+            document.querySelector('.next-btn').style.display = 'block';
+            updateProgress();
+        }
+
+        // Allow clicking on steps to expand them
+        document.querySelectorAll('.step').forEach(step => {
+            step.addEventListener('click', function() {
+                // Remove active from all steps
+                document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                // Add active to clicked step
+                this.classList.add('active');
+                // Update current step
+                currentStep = parseInt(this.dataset.step);
+                updateProgress();
+            });
+        });
+
+        // Video button functionality
+        function openVideo() {
+            window.open('https://tube.dev.displ.eu/w/4qCxoD2dZ2KTVTMmK3VCbr', '_blank');
+        }
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Management Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .content {
+            padding: 0;
+        }
+        
+        .task-item {
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: background 0.3s ease;
+        }
+        
+        .task-header:hover {
+            background: #f8f9fa;
+        }
+        
+        .task-header.active {
+            background: #e3f2fd;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        .task-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .task-main {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .expand-icon {
+            font-size: 20px;
+            color: #666;
+            transform: rotate(0deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .task-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .task-details.expanded {
+            max-height: 1000px;
+        }
+        
+        .task-content {
+            padding: 20px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .task-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .task-content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .task-content li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .priority-high {
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .priority-medium {
+            border-left: 4px solid #ffa726;
+        }
+        
+        .priority-low {
+            border-left: 4px solid #66bb6a;
+        }
+        
+        .video-link {
+            margin: 30px 20px;
+            text-align: center;
+        }
+        
+        .video-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .completion-counter {
+            background: #e8f5e8;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            body {
+                padding: 0;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .task-header {
+                padding: 15px;
+            }
+            
+            .task-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div style="position: absolute; top: 20px; left: 20px; z-index: 10;">
+        <a href="/" style="color: white; text-decoration: none; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255, 255, 255, 0.2); border-radius: 20px; backdrop-filter: blur(10px); transition: all 0.3s ease;">
+            ← Back to Home
+        </a>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🍳 Kitchen Management Guide</h1>
+            <p>Keep your kitchen clean and organized</p>
+        </div>
+        
+        <div class="completion-counter">
+            <span id="completionText">0 of 8 tasks completed</span>
+        </div>
+        
+        <div class="content">
+            <div class="task-item priority-high">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">♻️</span>
+                        <span class="task-title">Fix Recycling System</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Remove big items immediately - ask who put them there</li>
+                            <li>Separate bags: plastic bag for glass/aluminum/bottles, paper bag for paper</li>
+                            <li>Fix mistakes quickly before others copy them</li>
+                            <li>Keep one extra bag ready for next use</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-high">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">🗑️</span>
+                        <span class="task-title">Empty Trash</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Take out when half full or more</li>
+                            <li>Ask people leaving the house to take it out</li>
+                            <li>Put blue bags in basement on Tuesday/Friday mornings or Monday/Thursday evenings</li>
+                            <li>Replace with new bag immediately</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-medium">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">🧽</span>
+                        <span class="task-title">Clean Surfaces</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Wipe counters and stove after cooking</li>
+                            <li>Clean visible dirt spots immediately</li>
+                            <li>Quick wipe around cooking area to prevent smells</li>
+                            <li>Focus on visible improvements, not deep cleaning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-low">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">📦</span>
+                        <span class="task-title">Remove Clutter</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Move random items to project area</li>
+                            <li>Don't worry about perfect placement - just hide it</li>
+                            <li>Clear counter space for cooking</li>
+                            <li>Put items anywhere out of sight</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-medium">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">🍽️</span>
+                        <span class="task-title">Manage Dishwasher</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Put tablet in dishwasher when full</li>
+                            <li>Select eco mode and press start</li>
+                            <li>Ask others to help unload when done</li>
+                            <li>Put dishes away even if slightly wet</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-low">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">🧹</span>
+                        <span class="task-title">Sweep Floor</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Put chairs on table first</li>
+                            <li>Sweep all visible debris</li>
+                            <li>Mop with floor cleaner to remove sticky spots</li>
+                            <li>Focus on high-traffic areas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-medium">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">🏠</span>
+                        <span class="task-title">Check Cupboards</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Make sure everything has name labels</li>
+                            <li>Remove moldy/expired items without names</li>
+                            <li>Keep containers closed to prevent animals</li>
+                            <li>Take out everything and clean occasionally</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-item priority-medium">
+                <div class="task-header" onclick="toggleTask(this)">
+                    <div class="task-main">
+                        <span class="task-icon">❄️</span>
+                        <span class="task-title">Organize Fridge</span>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="task-details">
+                    <div class="task-content">
+                        <ul>
+                            <li>Check all items have names in the morning</li>
+                            <li>Clean bottom drawer - easy quick win</li>
+                            <li>Keep Room 1 & 2 sections clear for guests</li>
+                            <li>Move community items to proper sections</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="video-link">
+            <a href="https://tube.dev.displ.eu/w/rCKDwnSrDHc4M738CGs8D7" target="_blank" class="video-btn">
+                📹 Watch Original Video
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        let completedTasks = 0;
+        const totalTasks = 8;
+        
+        function toggleTask(header) {
+            const details = header.nextElementSibling;
+            const expandIcon = header.querySelector('.expand-icon');
+            const isExpanded = details.classList.contains('expanded');
+            
+            // Close all other tasks
+            document.querySelectorAll('.task-details').forEach(detail => {
+                if (detail !== details) {
+                    detail.classList.remove('expanded');
+                }
+            });
+            
+            document.querySelectorAll('.task-header').forEach(h => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                }
+            });
+            
+            document.querySelectorAll('.expand-icon').forEach(icon => {
+                if (icon !== expandIcon) {
+                    icon.classList.remove('rotated');
+                }
+            });
+            
+            // Toggle current task
+            if (isExpanded) {
+                details.classList.remove('expanded');
+                header.classList.remove('active');
+                expandIcon.classList.remove('rotated');
+            } else {
+                details.classList.add('expanded');
+                header.classList.add('active');
+                expandIcon.classList.add('rotated');
+            }
+        }
+        
+        // Add completion tracking
+        document.querySelectorAll('.task-header').forEach(header => {
+            header.addEventListener('dblclick', function() {
+                const taskItem = this.parentElement;
+                const isCompleted = taskItem.classList.contains('completed');
+                
+                if (isCompleted) {
+                    taskItem.classList.remove('completed');
+                    taskItem.style.opacity = '1';
+                    completedTasks--;
+                } else {
+                    taskItem.classList.add('completed');
+                    taskItem.style.opacity = '0.6';
+                    completedTasks++;
+                }
+                
+                updateCompletionCounter();
+            });
+        });
+        
+        function updateCompletionCounter() {
+            const completionText = document.getElementById('completionText');
+            completionText.textContent = `${completedTasks} of ${totalTasks} tasks completed`;
+            
+            if (completedTasks === totalTasks) {
+                completionText.textContent += ' 🎉';
+            }
+        }
+    </script>
+</body>
+</html>

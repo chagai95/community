@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staying in Bern - Shared Living Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .emoji-large {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .reality-note {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #48bb78;
+            font-style: italic;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .join-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin: 10px 0;
+        }
+
+        .join-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .tutorial {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .tutorial h3 {
+            color: #d97706;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .tutorial-steps {
+            display: grid;
+            gap: 15px;
+        }
+
+        .tutorial-step {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: #d97706;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .emoji-large {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <span class="emoji-large">🏠✨</span>
+                <h1>Staying in Bern</h1>
+                <p>A guide to shared living harmony</p>
+            </div>
+
+            <div class="reality-note">
+                <strong>🌟 Living Reality:</strong> This isn't about rules – it's about the reality of sharing public spaces! Just like you wouldn't leave your belongings unattended in a park or café, the same applies here. Let's make it work for everyone! 😊
+            </div>
+
+            <div class="section">
+                <h2>🏷️ Label Everything</h2>
+                <p>Your best friend in shared living? <strong>Your name on everything!</strong> This simple habit prevents 99% of confusion and keeps everyone happy.</p>
+                
+                <div class="step-card">
+                    <strong>🧺 Your towel</strong> - No more mystery towels!
+                </div>
+                <div class="step-card">
+                    <strong>🥗 Your food</strong> - Fridge harmony achieved
+                </div>
+                <div class="step-card">
+                    <strong>🧥 Your jacket</strong> - Never lose it again
+                </div>
+                <div class="step-card">
+                    <strong>👕 Your clothes</strong> - Laundry day made easy
+                </div>
+                <div class="step-card">
+                    <strong>🎒 Your bag</strong> - Keep everything together, especially when you leave!
+                </div>
+            </div>
+
+            <div class="tutorial">
+                <h3>📝 Quick Labeling Tutorial</h3>
+                <div class="tutorial-steps">
+                    <div class="tutorial-step">
+                        <div class="step-number">1</div>
+                        <div>Find any piece of paper (receipt, notebook paper, sticky note)</div>
+                    </div>
+                    <div class="tutorial-step">
+                        <div class="step-number">2</div>
+                        <div>Write your name clearly on it</div>
+                    </div>
+                    <div class="tutorial-step">
+                        <div class="step-number">3</div>
+                        <div>Grab some tape (any kind works!)</div>
+                    </div>
+                    <div class="tutorial-step">
+                        <div class="step-number">4</div>
+                        <div>Stick it securely to your item</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #d97706;"><strong>💡 Pro tip:</strong> Masking tape is gentle and won't damage surfaces!</p>
+            </div>
+
+            <div class="highlight-box">
+                <h2>📱 Join the Community Group</h2>
+                <p>Stay connected and never lose track of your belongings!</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <a href="https://stayinginbern.ch/chat-link" class="join-button">
+                        💬 Join Our Group Chat
+                    </a>
+                </div>
+                <p><strong>Why join?</strong> If you forgot to label something, this group is your safety net! Post here if you've lost something or found something unlabeled.</p>
+            </div>
+
+            <div class="section">
+                <h2>⏰ The 24-Hour Window</h2>
+                <p>Here's how the community works together:</p>
+                
+                <div class="step-card">
+                    <strong>📢 Someone posts about found items</strong> - Check messages daily!
+                </div>
+                <div class="step-card">
+                    <strong>🕐 You have 24 hours to respond</strong> - Quick responses keep things moving
+                </div>
+                <div class="step-card">
+                    <strong>♻️ After 24 hours, items may be redistributed</strong> - Fair for everyone
+                </div>
+            </div>
+
+            <div class="reality-note">
+                <strong>🤝 Community Spirit:</strong> Just because something isn't labeled doesn't mean it's free to take! Always post in the group first and wait for responses. We're all in this together! 
+            </div>
+
+            <div class="section">
+                <h2>❓ Lost Something?</h2>
+                <p>Don't panic! The community is here to help:</p>
+                
+                <div class="step-card">
+                    <strong>📸 Post in the group</strong> - Describe what you're looking for
+                </div>
+                <div class="step-card">
+                    <strong>👥 Let others help</strong> - Someone might have seen it
+                </div>
+                <div class="step-card">
+                    <strong>🔍 Check common areas</strong> - Kitchen, bathroom, living room
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>Made with ❤️ for the Staying in Bern community</p>
+                <p>Remember: We're all just trying to make this shared space work beautifully! 🌟</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

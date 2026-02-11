@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Living Guidelines - How We Live Together</title>
+    <meta name="description" content="Learn about our community living guidelines, daily schedules, and how to transition from guest to community member. Watch with subtitles in multiple languages.">
+    <meta name="keywords" content="community living, shared housing, community guidelines, coliving, communal living">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏠</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B7C99;
+            --secondary: #7B9B8E;
+            --accent: #E8B86D;
+            --dark: #2C3E50;
+            --light: #F7F9FB;
+            --text: #34495E;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Video Button */
+        .video-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            gap: 0.5rem;
+        }
+
+        .video-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: white;
+        }
+
+        .play-icon {
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .subtitle-info {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: normal;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Introduction */
+        .intro-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .intro-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Journey Section */
+        .journey-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .stage {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stage:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .stage h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .stage-content {
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .stage-content ul {
+            margin-top: 1rem;
+            margin-left: 1.5rem;
+        }
+
+        .stage-content li {
+            margin: 0.5rem 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .timeline h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+
+        .time-block {
+            display: flex;
+            align-items: center;
+            margin: 1.2rem 0;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .time-block:hover {
+            background: #EEF2F5;
+            transform: translateX(5px);
+        }
+
+        .time {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-right: 2rem;
+            min-width: 90px;
+        }
+
+        /* Guidelines Details */
+        .guidelines-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .guidelines-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+        }
+
+        .guideline-item {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .guideline-item h4 {
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Exception Process */
+        .exception-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .exception-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exception-steps {
+            text-align: left;
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .exception-step {
+            background: rgba(255,255,255,0.15);
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Example Message */
+        .example-message {
+            background: #FFF9E6;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .faq-header {
+            background: var(--light);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-header:hover {
+            background: #E8EEF3;
+        }
+
+        .faq-header h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .faq-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-content.active {
+            padding: 1.5rem;
+            max-height: 800px;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+
+        .arrow.active {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+            margin: 0.5rem 0;
+        }
+
+        /* Back to Home Link */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .back-home a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .stage, .guidelines-card, .timeline {
+                padding: 1.5rem;
+            }
+
+            .time-block {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .time {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .exception-steps {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <div class="back-home">
+        <a href="/">
+            ← Back to Home
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Living Together: Our Community Guidelines 🏠</h1>
+        <p>Creating harmony through understanding, not rules through restriction</p>
+        <a href="https://tube.dev.displ.eu/w/dwf2LkQbhgU8eVxs2Z8L8i" target="_blank" class="video-button">
+            <span class="play-icon">▶</span>
+            <span>
+                Watch Original Video
+                <span class="subtitle-info">Subtitles available in many languages</span>
+            </span>
+        </a>
+    </header>
+
+    <div class="container">
+        <!-- Introduction -->
+        <section class="intro-section">
+            <h2>Welcome to Our Community</h2>
+            <p>We have specific guidelines that help us live together harmoniously. These aren't rigid rules, but thoughtful guidelines designed to create a community where everyone feels comfortable and connected.</p>
+            <p>The key to understanding our community is knowing that everything is based on mutual respect, understanding, and the willingness to communicate openly with each other.</p>
+        </section>
+
+        <!-- Your Journey -->
+        <section class="journey-section">
+            <h2 class="section-title">Your Journey With Us</h2>
+            
+            <div class="stage">
+                <h3>🎒 Guest Status (First 1-3 Nights)</h3>
+                <div class="stage-content">
+                    <p>When you first arrive, you're a guest - whether you're staying for one night, two nights, or three nights. During this time:</p>
+                    <ul>
+                        <li><strong>Come home by 8 PM</strong> - This gives you time to shower, use the bathroom, and get ready for bed</li>
+                        <li><strong>Ask questions about how things work</strong> - Not for permissions or exceptions, but to understand our ways</li>
+                        <li><strong>Observe and learn</strong> - Read FAQs, watch how others do things, integrate yourself</li>
+                        <li><strong>No special requests</strong> - As a guest, you adapt to our rhythm first</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>Remember: Being a guest isn't about the number of nights - it's about your integration level!</em></p>
+                </div>
+            </div>
+
+            <div class="stage">
+                <h3>🌱 The Transition</h3>
+                <div class="stage-content">
+                    <p>We elevate you from guest to community member when we feel you're truly integrated. This might happen when:</p>
+                    <ul>
+                        <li>You've spent significant time (like 12 hours) deeply learning about the project</li>
+                        <li>You've read extensively about us beforehand and understand everything well</li>
+                        <li>You demonstrate real understanding and participation</li>
+                        <li>The community recognizes you as "one of us"</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>The best scenario:</strong> We notice your integration and tell you! Sometimes you might need to ask if you're unsure, but usually we'll let you know when you've made the transition.</p>
+                </div>
+            </div>
+
+            <div class="stage">
+                <h3>🏡 Community Member</h3>
+                <div class="stage-content">
+                    <p>Once you're part of the project, things change:</p>
+                    <ul>
+                        <li><strong>Come home by 9 PM</strong> - But now you help others prepare for bed</li>
+                        <li><strong>You can communicate needs</strong> - Not ask permission, but discuss exceptions with the group</li>
+                        <li><strong>You know the systems</strong> - Where the key is, how to be quiet, how to help others</li>
+                        <li><strong>You can propose changes</strong> - Understanding the "why" behind guidelines first</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Schedule -->
+        <div class="timeline">
+            <h3>📅 Our Daily Rhythm</h3>
+            <div class="time-block">
+                <div class="time">8:00 PM</div>
+                <div class="time-activity">Guests arrive home, start preparing for bed (shower, bathroom, etc.)</div>
+            </div>
+            <div class="time-block">
+                <div class="time">9:00 PM</div>
+                <div class="time-activity">Community members arrive, everyone prepares for bed together</div>
+            </div>
+            <div class="time-block">
+                <div class="time">10:00 PM</div>
+                <div class="time-activity">Lights out, time to sleep (sometimes we chat in the dark until 11)</div>
+            </div>
+        </div>
+
+        <!-- Why These Guidelines -->
+        <div class="guidelines-card">
+            <h3>Understanding the "Why" Behind Our Guidelines</h3>
+            
+            <div class="guideline-item">
+                <h4>🛏️ Why go to bed at 10 PM?</h4>
+                <p>If we don't maintain this schedule, bedtime drifts to 11, then 12... Our roommates deserve privacy and quiet nights. We want everyone to wake up early and energized. Most importantly, synchronized schedules create natural opportunities for community bonding.</p>
+            </div>
+
+            <div class="guideline-item">
+                <h4>🤝 Why the different times for guests vs. members?</h4>
+                <p>Guests need more time to figure things out and get ready. Community members know the routines and can help others while preparing themselves. It's about capability and responsibility, not hierarchy.</p>
+            </div>
+
+            <div class="guideline-item">
+                <h4>💬 Why communicate instead of asking permission?</h4>
+                <p>We're adults in a community, not children asking parents. When you communicate your needs, you're showing respect for others while taking responsibility for your choices.</p>
+            </div>
+        </div>
+
+        <!-- How to Request Exceptions -->
+        <div class="exception-card">
+            <h3>Need an Exception? Here's How!</h3>
+            <p>Life happens, and our guidelines can flex when there's genuine need and mutual care.</p>
+            
+            <div class="exception-steps">
+                <div class="exception-step">
+                    <strong>Step 1:</strong> Write in the WhatsApp group explaining your situation
+                </div>
+                <div class="exception-step">
+                    <strong>Step 2:</strong> Show consideration - mention how you'll minimize disruption
+                </div>
+                <div class="exception-step">
+                    <strong>Step 3:</strong> Wait for everyone to respond with a ❤️ emoji
+                </div>
+                <div class="exception-step">
+                    <strong>Step 4:</strong> If someone doesn't respond, give them a gentle call
+                </div>
+                <div class="exception-step">
+                    <strong>Step 5:</strong> With consensus achieved, follow through on your promises
+                </div>
+            </div>
+        </div>
+
+        <!-- Example Exception Message -->
+        <div class="guidelines-card">
+            <h3>Example Exception Communication</h3>
+            <div class="example-message">
+                "Hey everyone! 👋 Tomorrow I need to call my girlfriend in Argentina at her evening time. I'll need to come home around 11 PM. I promise to:<br><br>
+                - Enter super quietly<br>
+                - Put my mattress by the door tonight<br>
+                - Help with breakfast prep in the morning to make up for it<br><br>
+                I know we value our sleep schedule and I've been here long enough that you know I respect that. Is everyone okay with this? Please ❤️ if yes!"
+            </div>
+            <p style="margin-top: 1rem;"><strong>Why this works:</strong> Clear reason, specific time, shows consideration, offers reciprocity, acknowledges community values, seeks consensus.</p>
+        </div>
+
+        <!-- FAQ Section -->
+        <section style="margin-top: 3rem;">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h4>Can I propose changes to the guidelines?</h4>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p>Yes, but only after you've transitioned from guest to community member. To propose changes:</p>
+                    <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>First understand deeply why the current guideline exists</li>
+                        <li>Think of alternatives that serve the same purpose</li>
+                        <li>Write about it in the WhatsApp group or create a GitHub issue</li>
+                        <li>Document pros and cons thoroughly</li>
+                        <li>Facilitate group discussion and seek consensus</li>
+                    </ol>
+                    <p style="margin-top: 1rem;">Remember: Guidelines exist for reasons. Any change should preserve the underlying values while improving the implementation.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h4>What if I need to come home late regularly?</h4>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p>Regular exceptions are more complex than one-time requests. If you're a community member who needs frequent exceptions:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Bring it up as a discussion topic, not just repeated exception requests</li>
+                        <li>Consider if this living situation aligns with your lifestyle</li>
+                        <li>Propose structural solutions that work for everyone</li>
+                        <li>Be prepared that the community might not be able to accommodate</li>
+                    </ul>
+                    <p style="margin-top: 1rem;">Our guidelines create the community we want. If someone needs exceptions constantly, it might indicate a mismatch rather than a guideline problem.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h4>How do I know when I've transitioned from guest to member?</h4>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p>The transition is organic and based on integration, not time. Signs you might be ready:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>You understand not just the "what" but the "why" of our guidelines</li>
+                        <li>You naturally help others without being asked</li>
+                        <li>Community members start treating you as "one of us"</li>
+                        <li>You feel comfortable and invested in the community's wellbeing</li>
+                    </ul>
+                    <p style="margin-top: 1rem;">Best case: We tell you! But if you're unsure after a few days, it's perfectly fine to ask: "Hey, do you all see me as integrated into the project now?"</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for our community</p>
+        <p>Remember: We're creating a space where everyone can thrive together</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-content').forEach(faq => {
+                if (faq !== content && faq.classList.contains('active')) {
+                    faq.classList.remove('active');
+                    faq.previousElementSibling.querySelector('.arrow').classList.remove('active');
+                }
+            });
+            
+            content.classList.toggle('active');
+            arrow.classList.toggle('active');
+        }
+
+        // Smooth scroll animation on page load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.stage, .guideline-item, .exception-step').forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'all 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

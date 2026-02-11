@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información Importante para tu Estancia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f9ff;
+        }
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        h1 {
+            text-align: center;
+            color: #2c6cb8;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            font-size: 2.2rem;
+        }
+        .section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        .snoring { background-color: #f0f7ff; border-left: 5px solid #2c6cb8; }
+        .sick { background-color: #fff0f7; border-left: 5px solid #d81b60; }
+        .policy { background-color: #f3f0ff; border-left: 5px solid #673ab7; }
+        .longer { background-color: #e8f5e9; border-left: 5px solid #2e7d32; }
+        .exchange { background-color: #fff8e1; border-left: 5px solid #ff8f00; }
+        .important { background-color: #ffebee; border-left: 5px solid #c62828; }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .emoji {
+            font-size: 2.2rem;
+            margin-right: 0.75rem;
+        }
+        ul {
+            padding-left: 2.2rem;
+            margin-top: 0.5rem;
+        }
+        li {
+            margin-bottom: 0.8rem;
+        }
+        strong {
+            color: #222;
+            font-weight: 700;
+        }
+        .highlight {
+            background-color: #fff2cc;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #2c6cb8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .button:hover {
+            background-color: #1a5aa0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .button-icon {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        .positive-note {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #43a047;
+        }
+        .note-title {
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            .button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Información Importante para tu Estancia ✨</h1>
+        
+        <div class="section snoring">
+            <div class="section-title">
+                <span class="emoji">🌙</span> Ronquidos
+            </div>
+            <ul>
+                <li>Si roncas muy fuerte, podría despertarte durante la noche — y posiblemente a otros también.</li>
+                <li>Si se convierte en un problema y nada ayuda, es posible que te pidamos amablemente que te vayas al día siguiente.</li>
+                <li>Por favor <strong>avísanos con anticipación</strong> si sabes que roncas. De esta manera, podemos intentar encontrar una solución juntos.</li>
+                <li>Si no nos avisas, costará mucha energía descubrirlo en medio de la noche, y es posible que no tengamos energía para intentarlo otra noche.</li>
+                <li>Muchas personas se alojan aquí. Si una persona impide que otros duerman bien, tenemos que priorizar el bienestar del grupo. Nunca es fácil, y lo sentimos de verdad, pero aun así es posible que tengamos que pedirte que te vayas.</li>
+                <li>¡No dudes en <strong>buscar en Google consejos sobre cómo reducir o prevenir los ronquidos</strong> — hay algunos buenos!</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Es bueno saber:</div>
+                ¡Muchos problemas de ronquidos pueden resolverse con soluciones simples! Las posiciones para dormir, las tiras nasales o incluso mantenerse hidratado pueden marcar una gran diferencia.
+            </div>
+        </div>
+        
+        <div class="section sick">
+            <div class="section-title">
+                <span class="emoji">🤒</span> ¿Te sientes enfermo?
+            </div>
+            <ul>
+                <li>Si sabes que estás enfermo <strong>antes de llegar</strong>, por favor busca un lugar diferente para quedarte.</li>
+                <li>Podemos ayudarte a buscar opciones si es necesario, pero simplemente no podemos arriesgarnos a que todos los demás aquí se enfermen.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Es bueno saber:</div>
+                ¡Tu salud es importante para nosotros! Estamos felices de ayudarte a sugerir opciones locales de atención médica si es necesario y esperamos recibirte cuando te sientas mejor.
+            </div>
+        </div>
+        
+        <div class="section policy">
+            <div class="section-title">
+                <span class="emoji">🕒</span> La Política de 2-3 Días
+            </div>
+            <ul>
+                <li>Si no estás seguro de si sigues siendo bienvenido después de 2 días, <strong>solo ven y pregunta</strong> — la comunicación abierta es realmente apreciada.</li>
+                <li>Siempre es difícil pedirle a alguien que se vaya. No porque sea difícil encontrar otro lugar donde quedarse — de hecho, hay un refugio para personas sin hogar por 5 CHF la noche, y tenemos una lista de números a los que puedes llamar si eso no es para ti.</li>
+                <li>Es difícil porque a menudo la gente <strong>realmente disfruta quedándose aquí</strong> y quiere quedarse más tiempo — ¡y nos encanta eso! Pero no podemos permitir que todos se queden más de 2-3 días.</li>
+                <li>Vivir con extraños durante más de unos pocos días puede ser emocionalmente agotador. Si no hemos conectado realmente para entonces, a menudo comienza a sentirse como si estuviéramos <strong>durmiendo junto a extraños</strong>, y ese no es el ambiente que buscamos.</li>
+                <li>Por favor, no te quedes más tiempo del debido — si ya has tenido tus 2-3 días y la conexión no ha crecido, te pedimos amablemente que sigas adelante para que podamos evitar conversaciones incómodas.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Es bueno saber:</div>
+                ¡Esos 2-3 días son una oportunidad para conexiones increíbles! Muchos huéspedes han formado amistades maravillosas que comenzaron en solo 48 horas.
+            </div>
+        </div>
+        
+        <div class="section longer">
+            <div class="section-title">
+                <span class="emoji">🤝</span> ¿Quieres quedarte más tiempo?
+            </div>
+            <ul>
+                <li>Si sabes desde el principio que te gustaría quedarte más tiempo, intenta <strong>ser activo y participativo</strong> desde el primer día.</li>
+                <li>Una de las mejores formas de hacerlo es <strong>ayudando con el proyecto</strong>, tal como probablemente alguien te ayudó cuando llegaste — mostrándote los alrededores con una sonrisa y una actitud amable.</li>
+                <li>Si la comunicación no es tu fuerte, ¡no hay problema! También tenemos una lista de <strong>tareas técnicas</strong> que cualquiera puede elegir.</li>
+                <li>Regla general: si te quedas más de 2-3 días, intenta hacer <strong>una tarea por día</strong>.</li>
+            </ul>
+            <div class="buttons">
+                <a href="https://github.com/chagai95/stayinginbern/issues" class="button" target="_blank">
+                    <span class="button-icon">📋</span> Lista de Tareas en GitHub
+                </a>
+                <a href="https://stayinginbern.ch/prepare" class="button" target="_blank">
+                    <span class="button-icon">🧳</span> Prepárate Antes de Llegar
+                </a>
+            </div>
+            <div class="positive-note">
+                <div class="note-title">💯 Es bueno saber:</div>
+                ¡Contribuir a la comunidad ha ayudado a muchos huéspedes a extender su estancia mientras se divierten! Es una situación en la que todos ganan y crea un espacio acogedor para todos.
+            </div>
+        </div>
+        
+        <div class="section exchange">
+            <div class="section-title">
+                <span class="emoji">💬</span> Intercambio Justo y Compatibilidad
+            </div>
+            <ul>
+                <li><strong>Nunca queremos que nadie sienta que está "trabajando para nosotros".</strong> Si algo parece fuera de lugar o injusto, por favor háblanos. Estamos abiertos a discutirlo.</li>
+                <li>En el pasado, algunas personas malinterpretaron la idea y pensaron que se trataba de trabajo — no es así. Por eso lo estamos escribiendo claramente aquí.</li>
+                <li>No <strong>necesitamos</strong> ayuda. Pero si realmente disfrutas ayudando, entonces nosotros también disfrutaremos más de tu compañía.</li>
+                <li>Si estás haciendo algo solo para cumplir con una obligación y no porque quieres, preferimos que no lo hagas.</li>
+                <li>Y si simplemente no es una buena coincidencia — está totalmente bien. Por favor, no prolongues una situación extraña o incómoda. Si no se siente bien, simplemente sigue adelante después de un par de días.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Es bueno saber:</div>
+                ¡Las mejores estancias ocurren cuando todos se sienten cómodos y felices! La comunicación honesta crea una experiencia mucho mejor para todos los involucrados.
+            </div>
+        </div>
+        
+        <div class="section important">
+            <div class="section-title">
+                <span class="emoji">⭐</span> Lo Más Importante
+            </div>
+            <ul>
+                <li><strong>El 95% de las personas que pasan por aquí tienen un tiempo fantástico.</strong></li>
+                <li>Este mensaje es solo para los casos raros en que las cosas no funcionan — y en esas situaciones, necesitamos ser un poco más directos.</li>
+                <li>No somos compatibles con todos, y eso está bien.</li>
+                <li>La comunicación es clave. A veces el idioma puede ser un desafío, pero hemos tenido muchos huéspedes que no hablaban el mismo idioma y aun así pasaron un tiempo encantador — debido a su <strong>actitud</strong>, amabilidad y disposición a participar.</li>
+                <li>Así que sonríe, disfruta la experiencia, sé respetuoso e intenta no ser una carga — y todo fluirá maravillosamente.</li>
+            </ul>
+            <div class="positive-note">
+                <div class="note-title">💯 Recuerda:</div>
+                ¡Casi todos tienen una experiencia increíble aquí! Estas pautas solo ayudan a asegurar que eso siga siendo cierto para ti y para todos los demás. ¡Estamos emocionados de darte la bienvenida!
+            </div>
+        </div>
+    </div>
+</body>
+</html>
